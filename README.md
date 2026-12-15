@@ -1,22 +1,48 @@
-# 에듀클라우드닷컴 홈페이지 리뉴얼 자료
+# EDUCLOUD 홈페이지
 
-캐럿티브가 에듀클라우드닷컴의 의뢰를 받아 진행하는 홈페이지 리뉴얼용 자료입니다. 기존 사이트 https://educloud.com/ (한국어 `/`, 영어 `/en/`, 일본어 `/jp/`)에서 재사용할 수 있는 자료를 모아 새 사이트 제작용으로 정리한 저장소입니다. 수집일: 2026-12-15.
+(주)에듀클라우드닷컴 새 홈페이지. 2차 시안(E 대문 · F 뮤직룸 미니홈)을 바탕으로 만든 정적 사이트입니다.
+빌드 과정 없이 HTML/CSS/JS 파일만으로 동작합니다. 네이버클라우드 Object Storage + Global Edge 배포 방법은 [docs/deploy-ncp.md](docs/deploy-ncp.md)에 있습니다.
 
-## 폴더 구성
-
-| 경로 | 내용 |
+## 구성
+| 파일 | 내용 |
 |---|---|
-| `content/site-text.json` | 사이트 문구 전체 (ko / en / jp). 회사 소개, 3대 업무, 서비스 6개, 강점 3개, 통계, 추천사, 파트너스 소개 |
-| `content/company-info.json` | 회사 정보 (법인명, 대표, 설립일, 주소 후보 2곳, 로고 위치). 공개 기업정보 사이트 출처 |
-| `content/partners.json` | 파트너사 50곳 (이름, 로고 파일, 링크) |
-| `content/events-gallery.json` | 행사 사진 31장과 원래 연결된 에듀클라우드 월드 기사 링크 |
-| `content/ai-music.md` | 새 사업 **AI 음악 제작** 섹션 자리 (자료 받으면 채울 곳) |
-| `assets/brand/` | 구름 아이콘(유일한 로고성 이미지). 색상·서체는 `docs/inventory.md` 3절 |
-| `assets/banners/` | 메인 배너 (한·영·일), 클라우드 파트너 원형 이미지, 배경 |
-| `assets/events/` | 행사 사진 31장 (800×533, 파일명의 "꾸미기" 접두어 제거) |
-| `assets/partners/` | 파트너사 로고 50개 |
-| `assets/testimonials/` | 추천사 인물 사진 4장 |
-| `assets/reference/template-illustrations/` | 기존 템플릿 기본 일러스트 (참고용, 재사용 비권장) |
-| `archive/original-site/` | 원본 HTML·CSS와 언어별 추출 텍스트 (보관용) |
-| `docs/inventory.md` | 수집 결과 상세와 **확인이 필요한 사항** |
-| `docs/sitemap-proposal.md` | 새 사이트 메뉴 구조 제안 (AI 음악 제작 포함) |
+| `index.html` | 대문. 밤하늘에 떠 있는 도트 섬 월드. 섬이나 이름표를 누르면 미니홈의 해당 탭으로 이동, Enter 키로 입장 |
+| `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · 사진첩 · 파트너스 · 다이어리 · 방명록 (`home.html#music` 처럼 바로 열 수 있음) |
+| `css/site.css` | 전체 스타일 |
+| `js/site.js` | BGM(임시 칩튠), 탭, 사진 크게 보기, 방명록 문의 폼 |
+| `server/ncp-contact/` | 문의 폼 → 메일 전송용 네이버클라우드 Cloud Functions 코드 |
+| `scripts/deploy-ncp.sh` | 네이버클라우드 Object Storage 업로드 스크립트 |
+| `docs/` | [문의 폼 연결](docs/contact-form.md), [네이버클라우드 배포](docs/deploy-ncp.md) 안내 |
+| `assets/img/` | 도트 그림 SVG (`tools/pixelart.py`로 생성) |
+| `assets/photos/` | 기존 사이트 행사 사진 31장 (큰 사진 + 정사각 썸네일) |
+| `assets/partners/` | 에듀클라우드 파트너스 로고 50개 |
+| `assets/fonts/` | 갈무리11, Press Start 2P, 개구, 고운돋움 (모두 SIL OFL, 직접 호스팅) |
+
+## 로컬에서 보기
+```
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 자료가 오면 바꿀 곳 (`[대괄호]`로 표시)
+- **AI 음악 샘플 곡**: `assets/music/`에 파일을 넣고 `home.html`의 `<li data-track data-src="">`에 경로를 적으면 해당 곡이 재생됩니다. 비어 있으면 임시 칩튠이 나옵니다. BGM 곡 제목도 `[샘플 곡 자리]` 부분을 바꿉니다.
+- **로고**: `index.html`의 `로고 자리`
+- **연락처**: 전화 `[02-0000-0000]`, 사업자등록번호 `[000-00-00000]` (이메일은 world@educloud.com 으로 확정)
+- **주소**: 논현로85길 46, 6층(메가존빌딩) 임시값
+- **방문자 수** TODAY/TOTAL `[0]`: 집계 기능 연결 전
+- **방명록 문의 폼**: 비공개 문의 폼입니다. 지금은 방문자의 메일 프로그램을 열어 world@educloud.com 으로 보내게 하고, 폼 서비스나 네이버클라우드 함수 주소를 `data-endpoint`에 넣으면 바로 전송됩니다. → [docs/contact-form.md](docs/contact-form.md)
+- **개인정보 보유 기간** `[1년]`: 회사 정책에 맞게 정하기
+- **클라우드 탭 수치**(2,500 · 80 · 520 · 60): 기존 사이트 값
+- **영어·일본어 페이지**: 메뉴에 자리만 있음(준비 중)
+
+## 문구 원칙
+- "에듀테크"라는 단어는 쓰지 않습니다(고객 요청).
+- 미니홈피 감성은 빌리되 특정 서비스의 이름·로고·캐릭터·화면은 쓰지 않습니다. 캐릭터와 그림은 모두 직접 그린 것입니다.
+
+## 도트 그림 다시 만들기
+```
+python3 tools/pixelart.py
+```
+
+## 기존 사이트 수집 자료
+기존 educloud.com(한·영·일)에서 모은 문구, 회사 정보, 사진, 로고, 원본 HTML은 `content/`, `assets/`, `archive/original-site/`에 있습니다. 폴더별 설명은 [docs/legacy-assets.md](docs/legacy-assets.md), 확인 필요 사항은 [docs/inventory.md](docs/inventory.md)를 보세요.
