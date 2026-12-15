@@ -1,7 +1,7 @@
 /* EDUCLOUD 도트 미니홈 동작
  * - BGM: 실제 AI 음악 샘플이 오기 전까지 Web Audio로 만든 임시 칩튠을 재생합니다.
  *   샘플이 오면 각 [data-track]의 data-src에 음원 경로를 넣으면 그 파일을 재생합니다.
- * - 미니홈 탭(#home, #music ...), 사진첩 크게 보기, 방명록 임시 저장
+ * - 미니홈 탭(#home, #music ...), 사진첩 크게 보기, 방명록 문의 폼 전송
  */
 (function () {
   'use strict';
@@ -212,34 +212,63 @@
     });
   }
 
-  /* ---------- 방명록 (전송 연결 전: 이 브라우저에만 저장) ---------- */
-  var form = document.querySelector('[data-guestbook]');
+  /* ---------- 방명록 문의 폼 ----------
+   * data-endpoint 가 있으면 그 주소로 JSON POST (Formspree, 네이버클라우드 함수 등)
+   * 없으면 메일 프로그램을 열어 data-mailto 주소로 보낼 내용을 채움
+   */
+  var form = document.querySelector('[data-contact]');
   if (form) {
-    var list = document.querySelector('[data-guestbook-list]');
-    var KEY = 'educloud-guestbook';
-    function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function render(item) {
-      var d = document.createElement('div');
-      d.className = 'gb';
-      d.innerHTML = '<span class="who">' + esc(item.name || '익명의 방문자') + ' · ' + esc(item.date) + ' · 이 브라우저에만 보여요</span>' +
-        '<span class="msg">' + esc(item.msg) + '</span>';
-      list.insertBefore(d, list.firstChild);
-    }
-    var saved = [];
-    try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { saved = []; }
-    saved.forEach(render);
+    var status = form.querySelector('.status');
+    var btn = form.querySelector('button[type="submit"]');
+    var card = document.createElement('div');
+    card.className = 'sent-card';
+    card.innerHTML = '<b>THANK YOU!</b><span>편지가 잘 도착했어요. 확인하고 남겨 주신 이메일로 답장드릴게요.</span>' +
+      '<button type="button" class="btn">새 편지 쓰기</button>';
+    form.querySelector('.send').after(card);
+    card.querySelector('button').addEventListener('click', function () {
+      form.reset(); form.classList.remove('sent'); say(''); form.querySelector('[name="name"]').focus();
+    });
+
+    var say = function (msg, kind) { status.textContent = msg; status.className = 'status' + (kind ? ' ' + kind : ''); };
+    var val = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    var topic = function () { var c = form.querySelector('[name="topic"]:checked'); return c ? c.value : '기타'; };
+    var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
+
+    form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target, false); });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var msg = form.msg.value.trim();
-      if (!msg) { toast('남길 말을 적어 주세요.'); form.msg.focus(); return; }
-      var now = new Date();
-      var item = { name: form.name.value.trim().slice(0, 20), msg: msg.slice(0, 300),
-        date: now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0') };
-      saved.push(item);
-      try { localStorage.setItem(KEY, JSON.stringify(saved.slice(-20))); } catch (err) { /* 저장 불가 */ }
-      render(item);
-      form.reset();
-      toast('방명록에 남겼어요! 문의 전송 기능은 곧 연결돼요.');
+      // 검사
+      var first = null;
+      ['name', 'email', 'message'].forEach(function (n) {
+        var el = form.elements[n], bad = !el.value.trim() || (n === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+        mark(el, bad); if (bad && !first) first = el;
+      });
+      var agree = form.elements.agree.checked;
+      form.querySelector('.consent').classList.toggle('bad', !agree);
+      if (first) { say('* 표시한 칸을 확인해 주세요.', 'err'); first.focus(); return; }
+      if (!agree) { say('개인정보 수집·이용에 동의해 주셔야 보낼 수 있어요.', 'err'); form.elements.agree.focus(); return; }
+      if (val('_gotcha')) { form.classList.add('sent'); return; } // 스팸 봇
+
+      var data = { topic: topic(), name: val('name'), company: val('company'), email: val('email'), phone: val('phone'), message: val('message'),
+        page: location.href.split('#')[0], _subject: '[홈페이지 문의] ' + topic() + ' · ' + val('name') };
+      var endpoint = form.getAttribute('data-endpoint');
+      var to = form.getAttribute('data-mailto');
+
+      var mailto = function () {
+        var body = ['문의 종류: ' + data.topic, '이름: ' + data.name, '회사·소속: ' + (data.company || '-'), '이메일: ' + data.email,
+          '연락처: ' + (data.phone || '-'), '', data.message].join('\n');
+        location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
+        say('메일 프로그램이 열리면 [보내기]를 눌러 주세요. 열리지 않으면 ' + to + ' 로 직접 보내 주세요.', 'ok');
+      };
+
+      if (!endpoint) { mailto(); return; }
+
+      btn.disabled = true; say('편지를 보내는 중이에요…');
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); form.classList.add('sent'); say(''); card.querySelector('button').focus(); })
+        .catch(function () { say('전송에 실패했어요. 잠시 뒤 다시 시도하거나 ' + to + ' 로 메일을 보내 주세요.', 'err'); })
+        .then(function () { btn.disabled = false; });
     });
   }
 })();

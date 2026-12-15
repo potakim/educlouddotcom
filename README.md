@@ -1,7 +1,7 @@
 # EDUCLOUD 홈페이지
 
 (주)에듀클라우드닷컴 새 홈페이지. 2차 시안(E 대문 · F 뮤직룸 미니홈)을 바탕으로 만든 정적 사이트입니다.
-빌드 과정 없이 HTML/CSS/JS 파일만으로 동작하므로 아무 정적 호스팅(GitHub Pages, S3, Netlify 등)에 그대로 올리면 됩니다.
+빌드 과정 없이 HTML/CSS/JS 파일만으로 동작합니다. 네이버클라우드 Object Storage + Global Edge 배포 방법은 [docs/deploy-ncp.md](docs/deploy-ncp.md)에 있습니다.
 
 ## 구성
 | 파일 | 내용 |
@@ -9,7 +9,10 @@
 | `index.html` | 대문. 밤하늘에 떠 있는 도트 섬 월드. 섬이나 이름표를 누르면 미니홈의 해당 탭으로 이동, Enter 키로 입장 |
 | `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · 사진첩 · 파트너스 · 다이어리 · 방명록 (`home.html#music` 처럼 바로 열 수 있음) |
 | `css/site.css` | 전체 스타일 |
-| `js/site.js` | BGM(임시 칩튠), 탭, 사진 크게 보기, 방명록 |
+| `js/site.js` | BGM(임시 칩튠), 탭, 사진 크게 보기, 방명록 문의 폼 |
+| `server/ncp-contact/` | 문의 폼 → 메일 전송용 네이버클라우드 Cloud Functions 코드 |
+| `scripts/deploy-ncp.sh` | 네이버클라우드 Object Storage 업로드 스크립트 |
+| `docs/` | [문의 폼 연결](docs/contact-form.md), [네이버클라우드 배포](docs/deploy-ncp.md) 안내 |
 | `assets/img/` | 도트 그림 SVG (`tools/pixelart.py`로 생성) |
 | `assets/photos/` | 기존 사이트 행사 사진 31장 (큰 사진 + 정사각 썸네일) |
 | `assets/partners/` | 에듀클라우드 파트너스 로고 50개 |
@@ -24,10 +27,11 @@ python3 -m http.server 8000
 ## 자료가 오면 바꿀 곳 (`[대괄호]`로 표시)
 - **AI 음악 샘플 곡**: `assets/music/`에 파일을 넣고 `home.html`의 `<li data-track data-src="">`에 경로를 적으면 해당 곡이 재생됩니다. 비어 있으면 임시 칩튠이 나옵니다. BGM 곡 제목도 `[샘플 곡 자리]` 부분을 바꿉니다.
 - **로고**: `index.html`의 `로고 자리`
-- **연락처**: 이메일 `[contact@educloud.com]`, 전화 `[02-0000-0000]`, 사업자등록번호 `[000-00-00000]`
+- **연락처**: 전화 `[02-0000-0000]`, 사업자등록번호 `[000-00-00000]` (이메일은 world@educloud.com 으로 확정)
 - **주소**: 논현로85길 46, 6층(메가존빌딩) 임시값
 - **방문자 수** TODAY/TOTAL `[0]`: 집계 기능 연결 전
-- **방명록 전송**: 지금은 방문자 브라우저에만 저장됩니다. 메일·폼 서비스를 정하면 `js/site.js`의 방명록 부분에 연결합니다.
+- **방명록 문의 폼**: 비공개 문의 폼입니다. 지금은 방문자의 메일 프로그램을 열어 world@educloud.com 으로 보내게 하고, 폼 서비스나 네이버클라우드 함수 주소를 `data-endpoint`에 넣으면 바로 전송됩니다. → [docs/contact-form.md](docs/contact-form.md)
+- **개인정보 보유 기간** `[1년]`: 회사 정책에 맞게 정하기
 - **클라우드 탭 수치**(2,500 · 80 · 520 · 60): 기존 사이트 값
 - **영어·일본어 페이지**: 메뉴에 자리만 있음(준비 중)
 

@@ -485,9 +485,29 @@ def room_svg():
                '도트로 그린 음악 작업실: 건반과 모니터가 놓인 책상, 스피커, 구름을 얹은 서버 랙, 창밖 밤하늘')
 
 
+def stamp_svg():
+    # 방명록 편지 우표: 톱니 테두리 + 구름 + 음표
+    cv = Canvas(14, 16)
+    cv.rect(0, 0, 14, 16, WHITE)
+    for x in range(0, 14, 2):
+        cv.set(x, 0, None); cv.set(x, 15, None)
+    for y in range(0, 16, 2):
+        cv.set(0, y, None); cv.set(13, y, None)
+    cv.rect(2, 2, 10, 12, SKY)
+    cv.rect(4, 8, 6, 2, WHITE)
+    cv.rect(5, 7, 3, 1, WHITE)
+    cv.rect(3, 10, 8, 1, LAV_D)
+    cv.rect(8, 3, 1, 4, PINK)
+    cv.rect(9, 3, 2, 1, PINK)
+    cv.rect(7, 5, 1, 2, PINK)
+    cv.rect(3, 12, 8, 1, BLUE)
+    return svg(cv)
+
+
 if __name__ == '__main__':
     save('avatar.svg', avatar_svg())
     save('favicon.svg', favicon_svg())
     save('world.svg', world_svg())
     save('room.svg', room_svg())
     save('sky.svg', sky_svg())
+    save('stamp.svg', stamp_svg())

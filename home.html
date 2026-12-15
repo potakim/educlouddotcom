@@ -42,7 +42,7 @@
         <div><b>EDUCLOUD</b> · since 2015</div>
         <div>(주)에듀클라우드닷컴 · 대표 조성훈</div>
         <div>서울 강남구 논현로85길 46, 6층</div>
-        <div class="ph">[contact@educloud.com]</div>
+        <div><a href="mailto:world@educloud.com">world@educloud.com</a></div>
       </div>
       <a class="btn" href="#guestbook">음악 제작 의뢰하기</a>
       <div class="label pick">TODAY'S PICK</div>
@@ -75,7 +75,7 @@
         <a href="#photo">사진첩</a>
         <a href="#partners">파트너스</a>
         <a href="#news">다이어리</a>
-        <a href="#guestbook">방명록</a>
+        <a href="#guestbook">방명록·문의</a>
       </nav>
 
       <!-- ===== 홈 ===== -->
@@ -102,7 +102,7 @@
           <a class="card link lav" href="#music"><span class="k">MUSIC</span><h3>AI 음악</h3><p>이야기를 노래로 바꾸는 스튜디오</p></a>
           <a class="card link lav" href="#cloud"><span class="k">CLOUD</span><h3>클라우드</h3><p>교육 현장에 맞춘 컨설팅</p></a>
           <a class="card link lav" href="#photo"><span class="k">ALBUM</span><h3>사진첩</h3><p>에듀클라우드 월드와 파트너스 데이</p></a>
-          <a class="card link lav" href="#guestbook"><span class="k">GUEST</span><h3>방명록</h3><p>신청곡과 제작 문의</p></a>
+          <a class="card link lav" href="#guestbook"><span class="k">GUEST</span><h3>방명록 · 문의</h3><p>신청곡과 제작 문의를 편지로</p></a>
         </div>
         <div>
           <div class="sec-title">DIARY · 최근 소식</div>
@@ -329,32 +329,81 @@
         </ul>
       </section>
 
-      <!-- ===== 방명록 ===== -->
+      <!-- ===== 방명록 · 문의 ===== -->
       <section class="panel" id="tab-guestbook" data-panel="guestbook" aria-labelledby="guest-title">
         <div>
-          <div class="sec-title green">GUESTBOOK</div>
-          <h2 id="guest-title" data-title="방명록">방명록 · 신청곡과 제작 문의</h2>
+          <div class="sec-title green">GUESTBOOK · CONTACT</div>
+          <h2 id="guest-title" data-title="방명록 · 문의">방명록에 편지를 남겨 주세요</h2>
         </div>
-        <div class="gb-list" data-guestbook-list>
+        <p class="lead">신청곡, AI 음악 제작, 클라우드 컨설팅, 제휴 문의 모두 좋아요. 남겨 주신 글은 공개되지 않고 담당자 메일함으로 바로 전달돼요.</p>
+
+        <!--
+          문의 전송 설정
+          - data-endpoint 가 비어 있으면: 방문자의 메일 프로그램이 열리고 data-mailto 주소로 내용이 채워집니다.
+          - 폼 서비스(예: Formspree)나 네이버클라우드 Cloud Functions 주소를 data-endpoint 에 넣으면
+            그 주소로 JSON을 보내고, 화면에서 바로 "전송 완료"를 보여 줍니다. (docs/contact-form.md 참고)
+        -->
+        <form class="letter" data-contact data-endpoint="" data-mailto="world@educloud.com" novalidate>
+          <div class="letter-head">
+            <span class="to">TO. EDUCLOUD</span>
+            <img class="stamp px" src="assets/img/stamp.svg" alt="" width="56" height="64">
+          </div>
+
+          <fieldset class="topics">
+            <legend>무엇이 궁금하세요? <b class="req" aria-hidden="true">*</b></legend>
+            <label><input type="radio" name="topic" value="AI 음악 제작" checked><span>AI 음악 제작</span></label>
+            <label><input type="radio" name="topic" value="신청곡"><span>신청곡</span></label>
+            <label><input type="radio" name="topic" value="클라우드 컨설팅"><span>클라우드 컨설팅</span></label>
+            <label><input type="radio" name="topic" value="파트너스·제휴"><span>파트너스·제휴</span></label>
+            <label><input type="radio" name="topic" value="기타"><span>기타</span></label>
+          </fieldset>
+
+          <div class="fields">
+            <label class="f"><span>이름 <b class="req" aria-hidden="true">*</b></span>
+              <input name="name" required maxlength="40" autocomplete="name" placeholder="홍길동"></label>
+            <label class="f"><span>회사·소속</span>
+              <input name="company" maxlength="60" autocomplete="organization" placeholder="(선택)"></label>
+            <label class="f"><span>이메일 <b class="req" aria-hidden="true">*</b></span>
+              <input name="email" type="email" required maxlength="100" autocomplete="email" placeholder="답장 받을 주소"></label>
+            <label class="f"><span>연락처</span>
+              <input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="(선택)"></label>
+            <label class="f wide"><span>내용 <b class="req" aria-hidden="true">*</b></span>
+              <textarea name="message" required maxlength="3000" rows="6" placeholder="용도, 분위기, 일정처럼 생각해 둔 것을 편하게 적어 주세요."></textarea></label>
+          </div>
+
+          <!-- 스팸 방지용 칸: 사람에게는 보이지 않습니다 -->
+          <label class="hp" aria-hidden="true">비워 두세요 <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+
+          <div class="consent">
+            <label><input type="checkbox" name="agree" required> <span>개인정보 수집·이용에 동의합니다 <b class="req" aria-hidden="true">*</b></span></label>
+            <details>
+              <summary>자세히 보기</summary>
+              <p>수집 항목: 이름, 이메일(필수), 회사·소속, 연락처(선택)<br>
+              이용 목적: 문의 확인과 답변<br>
+              보유 기간: 문의 처리 후 <span class="ph">[1년]</span> 보관 뒤 파기<br>
+              동의하지 않으셔도 되지만, 그 경우 문의를 접수할 수 없어요.</p>
+            </details>
+          </div>
+
+          <div class="send">
+            <button type="submit" class="btn pink">편지 보내기 ✉</button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <p class="note-sm">메일로 바로 보내셔도 좋아요: <a href="mailto:world@educloud.com">world@educloud.com</a> · 전화 <span class="ph">[02-0000-0000]</span></p>
+
+        <div class="sec-title green">지난 방명록</div>
+        <div class="gb-list">
           <div class="gb"><span class="who">No.2 · <span class="ph">[AI 음악 의뢰 고객 후기 자리]</span></span><span class="msg">[AI 음악 작업 후기가 들어갈 자리예요]</span></div>
           <div class="gb"><span class="who"><img src="assets/img/guest-ahn.png" alt="">No.1 · 안성찬 (클래스큐브 대표)</span><span class="msg">에듀클라우드를 통해 좋은 교육 기업과 교류를 원활하게 할 수 있었습니다.</span></div>
         </div>
-        <!-- 문의 전송(메일·폼 서비스) 연결 전: 남긴 글은 방문자 브라우저에만 저장됩니다 -->
-        <form class="gb-form" data-guestbook>
-          <label class="sr-only" for="gb-name">이름</label>
-          <input id="gb-name" name="name" placeholder="이름 (선택)" maxlength="20" autocomplete="name">
-          <label class="sr-only" for="gb-msg">남길 말</label>
-          <textarea id="gb-msg" name="msg" placeholder="신청곡이나 제작 문의를 남겨 주세요" maxlength="300"></textarea>
-          <button type="submit">남기기</button>
-        </form>
-        <p class="note-sm">바로 연락이 필요하면 <span class="ph">[contact@educloud.com]</span> · <span class="ph">[02-0000-0000]</span></p>
       </section>
     </main>
   </div>
 
   <footer class="mh-foot">
     (주)에듀클라우드닷컴 · 대표 조성훈 · 서울 강남구 논현로85길 46, 6층 (역삼동, 메가존빌딩)<br>
-    전화 <span>[02-0000-0000]</span> · 사업자등록번호 <span>[000-00-00000]</span> · <span>[contact@educloud.com]</span> · © EduCloud.com Co., Ltd.
+    전화 <span>[02-0000-0000]</span> · 사업자등록번호 <span>[000-00-00000]</span> · <span>world@educloud.com</span> · © EduCloud.com Co., Ltd.
   </footer>
 </div>
 <script src="js/site.js"></script>
