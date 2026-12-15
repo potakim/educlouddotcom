@@ -1,0 +1,22 @@
+{
+  "_note": "기존 사이트에는 회사 정보가 없어 공개 채용·기업정보 사이트에서 모았습니다. 주소가 두 곳으로 다르게 나와 확인이 필요합니다.",
+  "company_name_ko": "(주)에듀클라우드닷컴 / 에듀클라우드닷컴 주식회사",
+  "company_name_en": "EduCloud.com Co., Ltd.",
+  "brand": "Educloud (에듀클라우드), 로고 표기 EDUCLOUD + 위첨자 KO/EN/JP",
+  "ceo": "조성훈",
+  "founded": "2015-02-05",
+  "industry": "데이터베이스 및 온라인정보 제공업",
+  "address_candidates": [
+    {"address": "서울 강남구 논현로85길 46, 6층 (역삼동, 메가존빌딩)", "source": "https://www.saramin.co.kr/zf_user/company-info/view/csn/L3RWTmtLdFZxUVA1VkgwbFo3SXBDZz09"},
+    {"address": "서울 강남구 테헤란로20길 5 (역삼동, 삼한빌딩) 5층", "source": "https://www.jobkorea.co.kr/recruit/co_read/c/educloudworld"}
+  ],
+  "phone": null,
+  "email": null,
+  "business_registration_no": null,
+  "websites": ["https://educloud.com/", "https://www.educloudworld.com/ (에듀클라우드 월드 행사 사이트)", "https://event-us.kr/educloudworld (행사 신청 채널)"],
+  "related": ["메가존클라우드 MPN 파트너 (https://megazone.com/us/case-stories/partner-educloud)"],
+  "logo_files_found_elsewhere": [
+    "https://imgs.jobkorea.co.kr/img1/_whitebg/200X80/Co_Logo/Logo/2022/11/22/JK_CO_sneuye22112210304988.png (잡코리아 등록 로고, 작업 환경에서 내려받기 불가)",
+    "https://eventusstorage.blob.core.windows.net/evs/Image/educloudworld/TopLogo/dae4176c5b8a47de856a54a020df7f81.jpg (이벤터스 채널 로고, 작업 환경에서 내려받기 불가)"
+  ]
+}

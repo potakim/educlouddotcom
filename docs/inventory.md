@@ -25,8 +25,8 @@
 - 서체: 제목 Montserrat, 본문 Open Sans (Google Fonts). 한글 전용 서체는 지정되어 있지 않음.
 
 ## 4. 확인이 필요한 사항
-1. **연락처가 없습니다.** 주소·전화·이메일·사업자 정보가 사이트에 없고, 숨겨진 영역에 템플릿 예시값(뉴욕 주소, info@example.com)만 있습니다. 새 사이트용 실제 정보를 받아야 합니다.
-2. **로고 원본이 없습니다.** 구름 아이콘 PNG 외에 벡터(AI/SVG) 로고가 있으면 받는 것이 좋습니다. 사이트의 `img/logo.png`는 템플릿 기본 "NEWBIZ" 로고라 제외했습니다.
+1. **연락처가 사이트에 없습니다.** 숨은 영역까지 봤지만 템플릿 예시값(뉴욕 주소, info@example.com)뿐입니다. 대신 공개 기업정보 사이트에서 회사 정보를 찾아 `content/company-info.json`에 넣었습니다: 법인명 (주)에듀클라우드닷컴 / EduCloud.com Co., Ltd., 대표 조성훈, 설립 2015-02-05. **주소가 두 곳으로 다르게 나옵니다** (사람인: 논현로85길 46 메가존빌딩 6층, 잡코리아: 테헤란로20길 5 삼한빌딩 5층). 전화·이메일·사업자등록번호는 어디에도 공개되어 있지 않습니다.
+2. **로고 원본이 서버에도 없습니다.** 서버의 이미지 폴더 전체 목록까지 확인했는데 `logo.png`/`logo.psd`는 템플릿 기본 "NEWBIZ" 로고였습니다. 쓸 수 있는 것은 구름 아이콘(`assets/brand/educloud-cloud-icon.png`), 180px 앱 아이콘, 32px 옛 파비콘입니다. 잡코리아와 이벤터스에 등록된 회사 로고 주소는 `company-info.json`에 적어 두었습니다(작업 환경에서 내려받기 불가). 벡터(AI/SVG) 원본을 받는 것이 가장 좋습니다.
 3. **추천사 사진 순서:** 원본 HTML에서 사진 `client-2.png`는 이성도, `client-1.png`는 구민규, `client-3.png` 안성찬, `client-4.png` 김성수에 연결되어 있습니다(`site-text.json`에 반영). 재사용 전 본인 동의와 직함이 지금도 맞는지 확인이 필요합니다.
 4. **통계 수치와 파트너 목록이 오래되었을 수 있습니다.** 행사 사진은 2019년 전후 자료입니다.
 5. **링크 정리:** 파트너 `misoa`는 링크가 비어 있고, `imagemining.co.kr`은 링크가 잘못되어(`…co.kr.png`) 링크 없이 정리했습니다. 몇몇 로고는 외부 사이트가 이미 바뀌었을 수 있습니다.
@@ -34,5 +34,10 @@
 7. **배너 속 클라우드사 로고**(AWS, Google Cloud, IBM, Alibaba, KT, NAVER, TOAST)는 각 회사 상표이므로 새 디자인에서 쓸 때 사용 지침을 확인하세요.
 8. 행사 기사(educloudworld.com) 본문은 이번 작업 환경에서 접속이 막혀 수집하지 못했습니다. 필요하면 추가로 가져오겠습니다.
 
-## 5. 제외한 자료
+## 5. 서버에서 추가로 찾은 자료
+- `assets/banners/Educloud_Banners_1.0-draft.jpg`: 메인 배너 초안(제목이 예시 문구 상태, 한글 설명은 실제 문구).
+- `assets/brand/apple-touch-icon-180.png`, `assets/brand/favicon-32-old.png`.
+- `img/clients/client-1~8.png`(myob, Lilly 등)와 `team-*.jpg`, `testimonial-*.jpg`는 템플릿 샘플이라 제외했습니다.
+
+## 6. 제외한 자료
 - `img/logo.png`(NEWBIZ 템플릿 로고), `img/team-1.jpg`(템플릿 샘플 인물), `slider-02/03.svg`(빈 자리표시 이미지), 템플릿 예시 문구.
