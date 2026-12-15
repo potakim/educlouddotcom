@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDUCLOUD · 음악이 흐르는 구름 위 작은 세계</title>
+<meta name="description" content="에듀클라우드닷컴의 AI 음악 스튜디오. 소설 속 장면을 노래로, 수업을 리듬으로. 구름 위 도트 월드에서 AI로 만든 소리를 들어 보세요.">
+<meta property="og:title" content="EDUCLOUD · 음악이 흐르는 구름 위 작은 세계">
+<meta property="og:description" content="에듀클라우드닷컴의 AI 음악 스튜디오와 클라우드 컨설팅">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1b1440">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts-korean.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="gate" data-gate="home.html#home">
+<a class="skip" href="#world-menu">메뉴로 바로가기</a>
+
+<header class="gate-head">
+  <a class="brand" href="index.html" aria-label="EDUCLOUD 대문">
+    <img class="px" src="assets/img/avatar.svg" alt="" width="30" height="32">
+    <span class="name">EDUCLOUD</span>
+    <!-- 로고 원본을 받으면 이 자리표시를 로고 이미지로 바꿉니다 -->
+    <span class="logo-slot">로고 자리</span>
+  </a>
+  <div class="bgm">
+    <span class="tag">BGM</span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="title">[AI 음악 샘플 곡 자리] · 임시 칩튠</span>
+    <button class="play" type="button" data-bgm-toggle aria-pressed="false" aria-label="배경음악 재생/정지">
+      <svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg>
+      <svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg>
+    </button>
+  </div>
+  <div class="gate-right">
+    <!-- 방문자 수는 집계 기능을 붙이면 채웁니다 -->
+    <div class="counter"><span>TODAY <b>[0]</b></span><span class="total">TOTAL <b>[0]</b></span></div>
+    <nav class="lang" aria-label="언어">
+      <a href="index.html" aria-current="page">KO</a><span aria-hidden="true">·</span>
+      <span aria-disabled="true" title="영어 페이지 준비 중">EN</span><span aria-hidden="true">·</span>
+      <span aria-disabled="true" title="일본어 페이지 준비 중">JP</span>
+    </nav>
+  </div>
+</header>
+
+<main class="gate-main" id="main">
+  <div class="world">
+    <img class="scene px" src="assets/img/world.svg" alt="밤하늘에 떠 있는 도트 섬들. 가운데 헤드폰 간판을 단 음악 스튜디오, 왼쪽에 구름을 얹은 클라우드 타워, 오른쪽에 갤러리와 우체통 섬이 있다.">
+
+    <!-- 섬 위 클릭 영역 -->
+    <a class="hit" href="home.html#music" data-spot="spot-music" style="left:33%;top:22%;width:36%;height:42%" aria-label="AI 음악 스튜디오로 가기"></a>
+    <a class="hit" href="home.html#cloud" data-spot="spot-cloud" style="left:9%;top:26%;width:16%;height:40%" aria-label="클라우드 컨설팅으로 가기"></a>
+    <a class="hit" href="home.html#photo" data-spot="spot-photo" style="left:74%;top:38%;width:19%;height:24%" aria-label="사진첩으로 가기"></a>
+    <a class="hit" href="home.html#guestbook" data-spot="spot-guest" style="left:70%;top:70%;width:12%;height:20%" aria-label="방명록으로 가기"></a>
+    <img class="hero-char px" src="assets/img/avatar.svg" alt="" aria-hidden="true" onclick="location.href='home.html#home'">
+
+    <a id="spot-music" class="spot main" href="home.html#music" style="left:50%;top:6%">
+      <span class="en">MUSIC STUDIO</span><span class="ko">AI 음악 스튜디오 · 들으러 가기</span>
+    </a>
+    <a id="spot-cloud" class="spot" href="home.html#cloud" style="left:16.5%;top:13%">
+      <span class="en">CLOUD TOWER</span><span class="ko">클라우드 컨설팅</span>
+    </a>
+    <a id="spot-photo" class="spot" href="home.html#photo" style="left:84%;top:24%">
+      <span class="en">GALLERY</span><span class="ko">사진첩 · 행사 기록</span>
+    </a>
+    <a id="spot-guest" class="spot" href="home.html#guestbook" style="left:89%;top:72%">
+      <span class="en">GUESTBOOK</span><span class="ko">방명록 · 문의</span>
+    </a>
+
+    <div class="hero-copy">
+      <h1>EDUCLOUD</h1>
+      <p>음악이 흐르는 구름 위 작은 세계.<br>AI로 만든 소리를 들으러 오세요.</p>
+    </div>
+
+    <a class="enter" href="home.html#home">PRESS ENTER
+      <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#2d1b5e"/></svg>
+    </a>
+  </div>
+
+  <!-- 작은 화면용 메뉴 -->
+  <nav class="world-nav" id="world-menu" aria-label="월드 메뉴">
+    <div class="lead"><h1>EDUCLOUD</h1><p>음악이 흐르는 구름 위 작은 세계.<br>AI로 만든 소리를 들으러 오세요.</p></div>
+    <a class="card main" href="home.html#music"><span class="en">MUSIC STUDIO</span><span class="ko">AI 음악 스튜디오</span></a>
+    <a class="card" href="home.html#cloud"><span class="en">CLOUD TOWER</span><span class="ko">클라우드 컨설팅</span></a>
+    <a class="card" href="home.html#photo"><span class="en">GALLERY</span><span class="ko">사진첩</span></a>
+    <a class="card" href="home.html#news"><span class="en">DIARY</span><span class="ko">소식</span></a>
+    <a class="card" href="home.html#guestbook"><span class="en">GUESTBOOK</span><span class="ko">방명록 · 문의</span></a>
+  </nav>
+</main>
+
+<footer class="gate-foot">
+  <span>(주)에듀클라우드닷컴 · 서울 강남구 논현로85길 46, 6층 (역삼동, 메가존빌딩)</span>
+  <span class="ph">[contact@educloud.com]</span>
+  <span>© EduCloud.com Co., Ltd.</span>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

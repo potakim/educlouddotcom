@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDUCLOUD 미니홈 · 뮤직룸</title>
+<meta name="description" content="에듀클라우드닷컴 미니홈. 이야기를 노래로 바꾸는 AI 음악 스튜디오와 교육 현장에 맞춘 클라우드 컨설팅, 행사 사진첩과 방명록.">
+<meta property="og:title" content="EDUCLOUD 미니홈 · 뮤직룸">
+<meta property="og:description" content="이야기를 노래로 바꾸는 AI 음악 스튜디오, 에듀클라우드닷컴">
+<meta name="theme-color" content="#2a1f5c">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts-korean.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="mh">
+<a class="skip" href="#room">본문으로 바로가기</a>
+<div class="mh-wrap">
+
+  <div class="mh-top">
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h1v6H5zM4 2h1v4H4zM3 3h1v2H3z" fill="#ffd166"/></svg>
+      대문으로
+    </a>
+    <div class="counter"><span>TODAY <b>[0]</b></span><span class="total">TOTAL <b>[0]</b></span></div>
+  </div>
+
+  <div class="frame">
+
+    <!-- 왼쪽 프로필 -->
+    <aside class="profile" aria-label="프로필">
+      <div class="label">PROFILE</div>
+      <div class="avatar-box">
+        <img class="px" src="assets/img/avatar.svg" alt="헤드폰을 쓴 구름 머리 캐릭터">
+        <span class="note" style="left:18%;top:22%" aria-hidden="true">♪</span>
+        <span class="note" style="right:16%;top:34%;animation-delay:1.2s;color:#5b7cfa" aria-hidden="true">♫</span>
+      </div>
+      <div class="bpm">오늘의 BPM <b>[120]</b></div>
+      <p class="mood">구름 위 작은 방에서<br>AI랑 같이 음악 만드는 중.<br>신청곡 받아요!</p>
+      <div class="info">
+        <div><b>EDUCLOUD</b> · since 2015</div>
+        <div>(주)에듀클라우드닷컴 · 대표 조성훈</div>
+        <div>서울 강남구 논현로85길 46, 6층</div>
+        <div class="ph">[contact@educloud.com]</div>
+      </div>
+      <a class="btn" href="#guestbook">음악 제작 의뢰하기</a>
+      <div class="label pick">TODAY'S PICK</div>
+      <ul class="today-list pick">
+        <li><a href="#music">소설이 노래가 되는 순간</a></li>
+        <li><a href="#music">수업에서 쓰는 AI 음악</a></li>
+        <li><a href="#news">새 소식 3건</a></li>
+      </ul>
+    </aside>
+
+    <!-- 오른쪽 방 -->
+    <main class="room" id="room">
+      <div class="room-head">
+        <h1>MUSIC ROOM</h1>
+        <div class="bgm">
+          <span class="tag">BGM</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="title">[샘플 곡 자리] · 임시 칩튠</span>
+          <button class="play" type="button" data-bgm-toggle aria-pressed="false" aria-label="배경음악 재생/정지">
+            <svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg>
+            <svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="미니홈 메뉴">
+        <a href="#home">홈</a>
+        <a href="#music" class="hot">AI 음악</a>
+        <a href="#cloud">클라우드</a>
+        <a href="#photo">사진첩</a>
+        <a href="#partners">파트너스</a>
+        <a href="#news">다이어리</a>
+        <a href="#guestbook">방명록</a>
+      </nav>
+
+      <!-- ===== 홈 ===== -->
+      <section class="panel" id="tab-home" data-panel="home" aria-labelledby="home-title">
+        <img class="scene-room px" src="assets/img/room.svg" alt="도트로 그린 음악 작업실. 건반과 모니터가 놓인 책상, 스피커 두 대, 구름을 얹은 서버 랙, 창밖 밤하늘이 보인다." width="1280" height="672">
+        <div class="now">
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="meta">
+            <span class="k">NOW PLAYING</span>
+            <span class="t">[대표 샘플 곡 자리]</span>
+            <span class="s">곡을 받기 전까지 임시 칩튠 BGM이 나와요</span>
+          </div>
+          <button class="play" type="button" data-bgm-toggle aria-pressed="false" aria-label="배경음악 재생/정지">
+            <svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg>
+            <svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg>
+          </button>
+        </div>
+        <div>
+          <div class="sec-title">WELCOME</div>
+          <h2 id="home-title" data-title="홈">소설 속 장면은 노래로, 수업은 리듬으로</h2>
+        </div>
+        <p class="lead">에듀클라우드는 2015년부터 학교와 교육 기업 곁에서 클라우드를 만들어 왔습니다. 그 시간 동안 쌓은 사람과 이야기 위에서, 이제는 AI로 음악을 만듭니다. 책 한 권의 감정, 한 시간의 수업, 하나의 브랜드에 어울리는 소리를 찾아 드려요.</p>
+        <div class="grid sm">
+          <a class="card link lav" href="#music"><span class="k">MUSIC</span><h3>AI 음악</h3><p>이야기를 노래로 바꾸는 스튜디오</p></a>
+          <a class="card link lav" href="#cloud"><span class="k">CLOUD</span><h3>클라우드</h3><p>교육 현장에 맞춘 컨설팅</p></a>
+          <a class="card link lav" href="#photo"><span class="k">ALBUM</span><h3>사진첩</h3><p>에듀클라우드 월드와 파트너스 데이</p></a>
+          <a class="card link lav" href="#guestbook"><span class="k">GUEST</span><h3>방명록</h3><p>신청곡과 제작 문의</p></a>
+        </div>
+        <div>
+          <div class="sec-title">DIARY · 최근 소식</div>
+        </div>
+        <ul class="today-list" style="font-size:14px">
+          <li><a href="#news">2026.11.03 · KL매니지먼트와 AI 음악으로 한국 문학 해외 홍보 협력</a></li>
+          <li><a href="#news">2026.11.03 · 블록스푼과 디지털배지 영업·마케팅 협력</a></li>
+          <li><a href="#news">2026.05.19 · 고파(모두의음악)와 AI 기반 음악교육 협력</a></li>
+        </ul>
+      </section>
+
+      <!-- ===== AI 음악 ===== -->
+      <section class="panel" id="tab-music" data-panel="music" aria-labelledby="music-title">
+        <div>
+          <div class="sec-title">MUSIC STUDIO · AI MUSIC</div>
+          <h2 id="music-title" data-title="AI 음악">이야기를 노래로 바꾸는 AI 음악 스튜디오</h2>
+        </div>
+        <p class="lead">에듀클라우드닷컴은 자체 AI 음악 제작 기술로 음악을 만듭니다. 소설 속 인물과 장면을 노래로 다시 풀어내고, 교실에서 직접 만들어 보는 음악 수업을 설계하고, 그렇게 태어난 곡을 음원으로 세상에 내보냅니다.</p>
+
+        <div class="grid two">
+          <article class="card">
+            <span class="k">TRACK 01 · BOOK × MUSIC</span>
+            <h3>소설이 노래가 되는 순간</h3>
+            <p>소설 속 인물, 결정적인 장면, 작품이 남기는 메시지를 노래로 옮깁니다. 출판 저작권 에이전시 KL매니지먼트와 함께 해외 판권이 계약된 작품의 영문 홍보 음악을 만들고, 신작에는 첫 관심을, 오래된 작품에는 다시 읽힐 계기를 더합니다.</p>
+          </article>
+          <article class="card">
+            <span class="k">TRACK 02 · CLASS × MUSIC</span>
+            <h3>수업에서 쓰는 AI 음악</h3>
+            <p>음악교육 플랫폼 ‘모두의음악’을 운영하는 고파와 함께 교육 현장에서 쓸 수 있는 AI 음악교육 모델을 다듬고 있습니다. AI를 새 도구로 배우는 데서 멈추지 않고, 학생이 직접 만들어 보는 수업을 목표로 합니다.</p>
+          </article>
+          <article class="card">
+            <span class="k">TRACK 03 · RELEASE</span>
+            <h3>음원과 IP로 넓히기</h3>
+            <p>교육 과정에서 쌓인 콘텐츠와 AI 음악을 음원 플랫폼에 선보이고, 케이팝 IP 사업과 해외 시장으로 이어 갑니다.</p>
+          </article>
+          <article class="card">
+            <span class="k">TRACK 04 · CUSTOM</span>
+            <h3>맞춤 음악 제작</h3>
+            <p>영상, 광고, 앱, 행사에 어울리는 음악을 의뢰에 맞춰 만듭니다. <span class="ph">[가격·문의 방식은 자료를 받으면 채웁니다]</span></p>
+          </article>
+        </div>
+
+        <div class="sec-title">JUKEBOX · 샘플 듣기</div>
+        <!-- 샘플 음원이 오면 각 li의 data-src에 파일 경로를 넣으세요. 예: data-src="assets/music/track-01.mp3" -->
+        <ol class="tracks">
+          <li data-track data-src=""><span class="no">01</span><span class="nm">[샘플 곡 1 · 소설 테마곡]</span><span class="chip">북 트랙</span>
+            <button class="play dark" type="button" aria-pressed="false" aria-label="샘플 곡 1 재생"><svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg><svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg></button></li>
+          <li data-track data-src=""><span class="no">02</span><span class="nm">[샘플 곡 2 · 수업용 음악]</span><span class="chip y">클래스 트랙</span>
+            <button class="play dark" type="button" aria-pressed="false" aria-label="샘플 곡 2 재생"><svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg><svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg></button></li>
+          <li data-track data-src=""><span class="no">03</span><span class="nm">[샘플 곡 3 · 영상 배경음악]</span><span class="chip b">맞춤 제작</span>
+            <button class="play dark" type="button" aria-pressed="false" aria-label="샘플 곡 3 재생"><svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg><svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg></button></li>
+        </ol>
+
+        <div class="sec-title">HOW WE MAKE · 제작 과정</div>
+        <div class="grid sm">
+          <div class="step"><span class="k">STEP 1</span><b>상담</b><span>용도, 분위기, 길이</span></div>
+          <div class="step"><span class="k">STEP 2</span><b>제작</b><span>AI 생성과 편곡</span></div>
+          <div class="step"><span class="k">STEP 3</span><b>수정</b><span>피드백 반영</span></div>
+          <div class="step"><span class="k">STEP 4</span><b>납품</b><span>음원 파일과 사용 안내</span></div>
+        </div>
+        <a class="btn pink" href="#guestbook" style="align-self:flex-start">신청곡 · 제작 문의 남기기</a>
+      </section>
+
+      <!-- ===== 클라우드 ===== -->
+      <section class="panel" id="tab-cloud" data-panel="cloud" aria-labelledby="cloud-title">
+        <div>
+          <div class="sec-title blue">CLOUD TOWER</div>
+          <h2 id="cloud-title" data-title="클라우드">교육 현장에 맞춘 클라우드 컨설팅</h2>
+        </div>
+        <p class="lead">공공기관, 초·중·고, 대학, 교육 스타트업이 각자의 환경에 맞는 클라우드를 쓰도록 돕습니다. AWS, Google Cloud를 비롯한 국내외 클라우드의 추천부터 설계, 운영까지 함께합니다.</p>
+        <div class="grid">
+          <div class="card blue"><h3>서비스 수준에 맞는 컨설팅</h3><p>클라우드 추천에 그치지 않고 컨설팅과 매니지드 서비스로 서비스 환경에 꼭 맞게 맞춥니다.</p></div>
+          <div class="card blue"><h3>비용 절감</h3><p>비싼 구성 대신 맞춤 구성으로 적은 비용에 높은 효율을 내도록 돕습니다.</p></div>
+          <div class="card blue"><h3>서비스 설계</h3><p>기존 서비스와 새 서비스를 관리 포인트와 성장 포인트에 맞춰 설계합니다.</p></div>
+          <div class="card blue"><h3>전문가 그룹 지원</h3><p>분야별 클라우드 전문가와 함께 장애를 빠르게 해결하고 수시로 배울 수 있습니다.</p></div>
+          <div class="card blue"><h3>글로벌 협력</h3><p>에듀클라우드 월드로 만든 국내외 네트워크로 서비스 홍보와 기술 협력을 잇습니다.</p></div>
+          <div class="card blue"><h3>기술지원 24x7x365</h3><p>언제든 안전하게 기술지원을 받을 수 있습니다.</p></div>
+        </div>
+
+        <div class="sec-title blue">NETWORK · 함께하는 자리</div>
+        <div class="grid two">
+          <div class="card"><span class="k">PARTNERS</span><h3>에듀클라우드 파트너스</h3><p>출판사, 스타트업, 교육 기업이 모여 네트워킹과 기술 정보를 나누며 함께 성장하는 연회원제 모임입니다.</p></div>
+          <div class="card"><span class="k">CONFERENCE</span><h3>에듀클라우드 월드</h3><p>국내 대표 교육 분야 컨퍼런스 가운데 하나로, 국내외 교육 기업과 연사가 한자리에 모입니다.</p></div>
+          <div class="card"><span class="k">MEETUP</span><h3>파트너스 데이</h3><p>매달 작은 규모로 모여 교육 서비스의 고민과 기술을 함께 이야기합니다.</p></div>
+          <div class="card"><span class="k">DIGITAL BADGE</span><h3>디지털배지</h3><p>블록스푼의 칼리지스와 손잡고, 교육기관과 교육 기업이 학습 성과를 검증 가능한 디지털배지로 발급하고 관리하도록 연결합니다.</p></div>
+        </div>
+        <!-- 아래 수치는 기존 사이트 값입니다. 최신 수치를 받으면 바꿔 주세요. -->
+        <div class="stats">
+          <div class="stat"><b>2,500</b><span>참가자</span></div>
+          <div class="stat"><b>80</b><span>연사</span></div>
+          <div class="stat"><b>520</b><span>교육 기업</span></div>
+          <div class="stat"><b>60</b><span>파트너</span></div>
+        </div>
+      </section>
+
+      <!-- ===== 사진첩 ===== -->
+      <section class="panel" id="tab-photo" data-panel="photo" aria-labelledby="photo-title">
+        <div>
+          <div class="sec-title orange">PHOTO ALBUM</div>
+          <h2 id="photo-title" data-title="사진첩">에듀클라우드 월드 · 파트너스 데이</h2>
+        </div>
+        <p class="lead">교육 기업과 연사, 파트너가 함께한 행사 기록입니다. 사진을 누르면 크게 볼 수 있어요.</p>
+        <div class="album">
+<button type="button" data-photo="assets/photos/event-01.jpg"><img src="assets/photos/event-01-thumb.jpg" alt="에듀클라우드 행사 사진 1" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-02.jpg"><img src="assets/photos/event-02-thumb.jpg" alt="에듀클라우드 행사 사진 2" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-03.jpg"><img src="assets/photos/event-03-thumb.jpg" alt="에듀클라우드 행사 사진 3" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-04.jpg"><img src="assets/photos/event-04-thumb.jpg" alt="에듀클라우드 행사 사진 4" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-05.jpg"><img src="assets/photos/event-05-thumb.jpg" alt="에듀클라우드 행사 사진 5" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-06.jpg"><img src="assets/photos/event-06-thumb.jpg" alt="에듀클라우드 행사 사진 6" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-07.jpg"><img src="assets/photos/event-07-thumb.jpg" alt="에듀클라우드 행사 사진 7" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-08.jpg"><img src="assets/photos/event-08-thumb.jpg" alt="에듀클라우드 행사 사진 8" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-09.jpg"><img src="assets/photos/event-09-thumb.jpg" alt="에듀클라우드 행사 사진 9" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-10.jpg"><img src="assets/photos/event-10-thumb.jpg" alt="에듀클라우드 행사 사진 10" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-11.jpg"><img src="assets/photos/event-11-thumb.jpg" alt="에듀클라우드 행사 사진 11" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-12.jpg"><img src="assets/photos/event-12-thumb.jpg" alt="에듀클라우드 행사 사진 12" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-13.jpg"><img src="assets/photos/event-13-thumb.jpg" alt="에듀클라우드 행사 사진 13" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-14.jpg"><img src="assets/photos/event-14-thumb.jpg" alt="에듀클라우드 행사 사진 14" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-15.jpg"><img src="assets/photos/event-15-thumb.jpg" alt="에듀클라우드 행사 사진 15" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-16.jpg"><img src="assets/photos/event-16-thumb.jpg" alt="에듀클라우드 행사 사진 16" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-17.jpg"><img src="assets/photos/event-17-thumb.jpg" alt="에듀클라우드 행사 사진 17" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-18.jpg"><img src="assets/photos/event-18-thumb.jpg" alt="에듀클라우드 행사 사진 18" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-19.jpg"><img src="assets/photos/event-19-thumb.jpg" alt="에듀클라우드 행사 사진 19" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-20.jpg"><img src="assets/photos/event-20-thumb.jpg" alt="에듀클라우드 행사 사진 20" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-21.jpg"><img src="assets/photos/event-21-thumb.jpg" alt="에듀클라우드 행사 사진 21" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-22.jpg"><img src="assets/photos/event-22-thumb.jpg" alt="에듀클라우드 행사 사진 22" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-23.jpg"><img src="assets/photos/event-23-thumb.jpg" alt="에듀클라우드 행사 사진 23" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-24.jpg"><img src="assets/photos/event-24-thumb.jpg" alt="에듀클라우드 행사 사진 24" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-25.jpg"><img src="assets/photos/event-25-thumb.jpg" alt="에듀클라우드 행사 사진 25" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-26.jpg"><img src="assets/photos/event-26-thumb.jpg" alt="에듀클라우드 행사 사진 26" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-27.jpg"><img src="assets/photos/event-27-thumb.jpg" alt="에듀클라우드 행사 사진 27" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-28.jpg"><img src="assets/photos/event-28-thumb.jpg" alt="에듀클라우드 행사 사진 28" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-29.jpg"><img src="assets/photos/event-29-thumb.jpg" alt="에듀클라우드 행사 사진 29" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-30.jpg"><img src="assets/photos/event-30-thumb.jpg" alt="에듀클라우드 행사 사진 30" loading="lazy" width="360" height="360"></button>
+<button type="button" data-photo="assets/photos/event-31.jpg"><img src="assets/photos/event-31-thumb.jpg" alt="에듀클라우드 행사 사진 31" loading="lazy" width="360" height="360"></button>
+        </div>
+      </section>
+
+      <!-- ===== 파트너스 ===== -->
+      <section class="panel" id="tab-partners" data-panel="partners" aria-labelledby="partners-title">
+        <div>
+          <div class="sec-title">EDUCLOUD PARTNERS</div>
+          <h2 id="partners-title" data-title="파트너스">함께 성장하는 이웃들</h2>
+        </div>
+        <p class="lead">에듀클라우드 파트너스는 교육 기업들이 서로 네트워킹하고 기술 정보를 나누며 함께 성장하는 연회원제 모임입니다.</p>
+        <div class="partners">
+<a href="http://amigotalk.com" target="_blank" rel="noopener"><img src="assets/partners/amigotalk.com.png" alt="amigotalk.com" loading="lazy"></a>
+<a href="http://chunjae.co.kr" target="_blank" rel="noopener"><img src="assets/partners/chunjae.co.kr.jpg" alt="chunjae.co.kr" loading="lazy"></a>
+<a href="http://classcube.co.kr" target="_blank" rel="noopener"><img src="assets/partners/classcube.co.kr.jpg" alt="classcube.co.kr" loading="lazy"></a>
+<a href="http://coolschool.co.kr" target="_blank" rel="noopener"><img src="assets/partners/coolschool.co.kr.png" alt="coolschool.co.kr" loading="lazy"></a>
+<a href="https://divii.org" target="_blank" rel="noopener"><img src="assets/partners/divii.org.png" alt="divii.org" loading="lazy"></a>
+<a href="http://dnsoft.co.kr" target="_blank" rel="noopener"><img src="assets/partners/dnsoft.co.kr.jpg" alt="dnsoft.co.kr" loading="lazy"></a>
+<a href="http://entercube.net" target="_blank" rel="noopener"><img src="assets/partners/entercube.net.png" alt="entercube.net" loading="lazy"></a>
+<a href="http://globepoint.co.kr" target="_blank" rel="noopener"><img src="assets/partners/globepoint.co.kr.jpg" alt="globepoint.co.kr" loading="lazy"></a>
+<a href="http://globisit.com" target="_blank" rel="noopener"><img src="assets/partners/globisit.com.jpg" alt="globisit.com" loading="lazy"></a>
+<a href="http://handsontech.co.kr" target="_blank" rel="noopener"><img src="assets/partners/handsontech.co.kr.png" alt="handsontech.co.kr" loading="lazy"></a>
+<a href="http://infomark.co.kr" target="_blank" rel="noopener"><img src="assets/partners/infomark.co.kr.png" alt="infomark.co.kr" loading="lazy"></a>
+<a href="http://marusys.co.kr" target="_blank" rel="noopener"><img src="assets/partners/marusys.co.kr.png" alt="marusys.co.kr" loading="lazy"></a>
+<a href="http://mediopia.co.kr" target="_blank" rel="noopener"><img src="assets/partners/mediopia.co.kr.png" alt="mediopia.co.kr" loading="lazy"></a>
+<a href="http://mirae-n.com" target="_blank" rel="noopener"><img src="assets/partners/mirae-n.com.jpg" alt="mirae-n.com" loading="lazy"></a>
+<a href="http://neungyule.com" target="_blank" rel="noopener"><img src="assets/partners/neungyule.com.jpg" alt="neungyule.com" loading="lazy"></a>
+<a href="http://newpagestudy.com" target="_blank" rel="noopener"><img src="assets/partners/newpagestudy.com.jpg" alt="newpagestudy.com" loading="lazy"></a>
+<a href="http://sevenedu.net" target="_blank" rel="noopener"><img src="assets/partners/sevenedu.net.png" alt="sevenedu.net" loading="lazy"></a>
+<a href="http://symflow.com" target="_blank" rel="noopener"><img src="assets/partners/symflow.com.jpg" alt="symflow.com" loading="lazy"></a>
+<a href="http://tekville.com" target="_blank" rel="noopener"><img src="assets/partners/tekville.com.png" alt="tekville.com" loading="lazy"></a>
+<a href="http://bitbrick.cc" target="_blank" rel="noopener"><img src="assets/partners/bitbrick.cc.png" alt="bitbrick.cc" loading="lazy"></a>
+<a href="http://eduniety.net" target="_blank" rel="noopener"><img src="assets/partners/eduniety.net.png" alt="eduniety.net" loading="lazy"></a>
+<a href="http://edupang.com" target="_blank" rel="noopener"><img src="assets/partners/edupang.com.png" alt="edupang.com" loading="lazy"></a>
+<a href="http://eduvantage.co.kr" target="_blank" rel="noopener"><img src="assets/partners/eduvantage.co.kr.jpg" alt="eduvantage.co.kr" loading="lazy"></a>
+<a href="http://ejboard.com" target="_blank" rel="noopener"><img src="assets/partners/ejboard.com.jpg" alt="ejboard.com" loading="lazy"></a>
+<a href="http://elice.io" target="_blank" rel="noopener"><img src="assets/partners/elice.io.png" alt="elice.io" loading="lazy"></a>
+<a href="http://magice.co" target="_blank" rel="noopener"><img src="assets/partners/magice.co.png" alt="magice.co" loading="lazy"></a>
+<a href="http://metaeng.co.kr" target="_blank" rel="noopener"><img src="assets/partners/metaeng.co.kr.jpg" alt="metaeng.co.kr" loading="lazy"></a>
+<a href="http://mildang.info" target="_blank" rel="noopener"><img src="assets/partners/mildang.info.png" alt="mildang.info" loading="lazy"></a>
+<span><img src="assets/partners/misoa.png" alt="misoa" loading="lazy"></span>
+<a href="http://siwonschool.com" target="_blank" rel="noopener"><img src="assets/partners/siwonschool.com.png" alt="siwonschool.com" loading="lazy"></a>
+<a href="http://visang.com" target="_blank" rel="noopener"><img src="assets/partners/visang.com.png" alt="visang.com" loading="lazy"></a>
+<a href="http://vproductions.net" target="_blank" rel="noopener"><img src="assets/partners/vproductions.net.png" alt="vproductions.net" loading="lazy"></a>
+<a href="http://5thapple.com" target="_blank" rel="noopener"><img src="assets/partners/5thapple.com.png" alt="5thapple.com" loading="lazy"></a>
+<a href="http://cafe.naver.com" target="_blank" rel="noopener"><img src="assets/partners/cafe.naver.com-keosanmath.png" alt="cafe.naver.com-keosanmath" loading="lazy"></a>
+<a href="http://catchitplay.com" target="_blank" rel="noopener"><img src="assets/partners/catchitplay.com.png" alt="catchitplay.com" loading="lazy"></a>
+<a href="http://connectmath.net" target="_blank" rel="noopener"><img src="assets/partners/connectmath.net.png" alt="connectmath.net" loading="lazy"></a>
+<a href="http://eduframe.co.kr" target="_blank" rel="noopener"><img src="assets/partners/eduframe.co.kr.png" alt="eduframe.co.kr" loading="lazy"></a>
+<a href="http://goonies.kr" target="_blank" rel="noopener"><img src="assets/partners/goonies.kr.png" alt="goonies.kr" loading="lazy"></a>
+<span><img src="assets/partners/imagemining.co.kr.png" alt="imagemining.co.kr" loading="lazy"></span>
+<a href="http://kidkids.net" target="_blank" rel="noopener"><img src="assets/partners/kidkids.net.gif" alt="kidkids.net" loading="lazy"></a>
+<a href="http://myworkspace.co.kr" target="_blank" rel="noopener"><img src="assets/partners/myworkspace.co.kr.png" alt="myworkspace.co.kr" loading="lazy"></a>
+<a href="http://teamgrit.kr" target="_blank" rel="noopener"><img src="assets/partners/teamgrit.kr.png" alt="teamgrit.kr" loading="lazy"></a>
+<a href="http://tutoring.co.kr" target="_blank" rel="noopener"><img src="assets/partners/tutoring.co.kr.png" alt="tutoring.co.kr" loading="lazy"></a>
+<a href="http://codecodesketch.kr" target="_blank" rel="noopener"><img src="assets/partners/codecodesketch.kr.png" alt="codecodesketch.kr" loading="lazy"></a>
+<a href="http://etedu.co.kr" target="_blank" rel="noopener"><img src="assets/partners/etedu.co.kr.png" alt="etedu.co.kr" loading="lazy"></a>
+<a href="http://gakenglish.com" target="_blank" rel="noopener"><img src="assets/partners/gakenglish.com.png" alt="gakenglish.com" loading="lazy"></a>
+<a href="http://mfbook.co.kr" target="_blank" rel="noopener"><img src="assets/partners/mfbook.co.kr.png" alt="mfbook.co.kr" loading="lazy"></a>
+<a href="http://smartmaker.com" target="_blank" rel="noopener"><img src="assets/partners/smartmaker.com.png" alt="smartmaker.com" loading="lazy"></a>
+<a href="http://thinkingmaking.kr" target="_blank" rel="noopener"><img src="assets/partners/thinkingmaking.kr.png" alt="thinkingmaking.kr" loading="lazy"></a>
+<a href="http://wisementor.net" target="_blank" rel="noopener"><img src="assets/partners/wisementor.net.png" alt="wisementor.net" loading="lazy"></a>
+        </div>
+      </section>
+
+      <!-- ===== 다이어리(소식) ===== -->
+      <section class="panel" id="tab-news" data-panel="news" aria-labelledby="news-title">
+        <div>
+          <div class="sec-title">DIARY</div>
+          <h2 id="news-title" data-title="다이어리">에듀클라우드 다이어리</h2>
+        </div>
+        <ul class="diary">
+          <li>
+            <span class="date">2026<b>11.03</b></span>
+            <h3><a href="https://zdnet.co.kr/view/?no=20261103221503" target="_blank" rel="noopener">KL매니지먼트와 AI 음악으로 한국 문학 해외 홍보</a></h3>
+            <p>한국 문학의 해외 판권을 중개해 온 출판 저작권 에이전시 KL매니지먼트와 업무협약을 맺었습니다. 소설 속 인물과 장면, 메시지를 AI 음악으로 재해석해 해외 판권이 계약된 작품의 영문 홍보 음악을 만들고, 신인 소설 작가 발굴과 음원 수익화까지 함께 넓혀 갑니다.</p>
+            <span class="src">지디넷코리아 보도</span>
+          </li>
+          <li>
+            <span class="date">2026<b>11.03</b></span>
+            <h3><a href="https://zdnet.co.kr/view/?no=20261103222044" target="_blank" rel="noopener">블록스푼과 디지털배지 영업·마케팅 협력</a></h3>
+            <p>디지털배지 플랫폼 칼리지스를 운영하는 블록스푼과 업무협약을 맺었습니다. 학교, 대학, 공공기관과 교육 기업에 칼리지스를 소개하고, 에듀클라우드 행사의 참가·이수 인증에도 디지털배지 적용을 검토합니다.</p>
+            <span class="src">지디넷코리아 보도</span>
+          </li>
+          <li>
+            <span class="date">2026<b>05.19</b></span>
+            <h3><a href="https://zdnet.co.kr/view/?no=20260519192332" target="_blank" rel="noopener">고파(모두의음악)와 AI 기반 음악교육 협력</a></h3>
+            <p>음악교육 플랫폼 ‘모두의음악’을 운영하는 고파와 MOU를 맺었습니다. AI 음악교육 모델을 함께 개발하고, 교육과 문화를 잇는 콘텐츠 기획·제작·유통, 케이팝 IP 사업화, 해외 진출을 위한 음악 플랫폼 연구를 함께합니다.</p>
+            <span class="src">지디넷코리아 보도</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 방명록 ===== -->
+      <section class="panel" id="tab-guestbook" data-panel="guestbook" aria-labelledby="guest-title">
+        <div>
+          <div class="sec-title green">GUESTBOOK</div>
+          <h2 id="guest-title" data-title="방명록">방명록 · 신청곡과 제작 문의</h2>
+        </div>
+        <div class="gb-list" data-guestbook-list>
+          <div class="gb"><span class="who">No.2 · <span class="ph">[AI 음악 의뢰 고객 후기 자리]</span></span><span class="msg">[AI 음악 작업 후기가 들어갈 자리예요]</span></div>
+          <div class="gb"><span class="who"><img src="assets/img/guest-ahn.png" alt="">No.1 · 안성찬 (클래스큐브 대표)</span><span class="msg">에듀클라우드를 통해 좋은 교육 기업과 교류를 원활하게 할 수 있었습니다.</span></div>
+        </div>
+        <!-- 문의 전송(메일·폼 서비스) 연결 전: 남긴 글은 방문자 브라우저에만 저장됩니다 -->
+        <form class="gb-form" data-guestbook>
+          <label class="sr-only" for="gb-name">이름</label>
+          <input id="gb-name" name="name" placeholder="이름 (선택)" maxlength="20" autocomplete="name">
+          <label class="sr-only" for="gb-msg">남길 말</label>
+          <textarea id="gb-msg" name="msg" placeholder="신청곡이나 제작 문의를 남겨 주세요" maxlength="300"></textarea>
+          <button type="submit">남기기</button>
+        </form>
+        <p class="note-sm">바로 연락이 필요하면 <span class="ph">[contact@educloud.com]</span> · <span class="ph">[02-0000-0000]</span></p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="mh-foot">
+    (주)에듀클라우드닷컴 · 대표 조성훈 · 서울 강남구 논현로85길 46, 6층 (역삼동, 메가존빌딩)<br>
+    전화 <span>[02-0000-0000]</span> · 사업자등록번호 <span>[000-00-00000]</span> · <span>[contact@educloud.com]</span> · © EduCloud.com Co., Ltd.
+  </footer>
+</div>
+<script src="js/site.js"></script>
+</body>
+</html>
