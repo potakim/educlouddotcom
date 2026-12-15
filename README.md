@@ -16,7 +16,7 @@
 | `assets/img/` | 도트 그림 SVG (`tools/pixelart.py`로 생성) |
 | `assets/photos/` | 기존 사이트 행사 사진 31장 (큰 사진 + 정사각 썸네일) |
 | `assets/partners/` | 에듀클라우드 파트너스 로고 50개 |
-| `assets/fonts/` | 갈무리11, Press Start 2P, 개구, 고운돋움 (모두 SIL OFL, 직접 호스팅) |
+| `assets/fonts/` | 프리텐다드(본문), 갈무리11(한글 제목·탭·버튼), Press Start 2P(영문 라벨), 개구(손글씨 한 줄) — 모두 SIL OFL, 직접 호스팅 |
 
 ## 로컬에서 보기
 ```

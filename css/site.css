@@ -17,14 +17,18 @@
   --muted: #6b5d9a;
   --body: #4a3d7a;
   --pixel: 'Press Start 2P', 'Galmuri11', monospace;
-  --dot: 'Galmuri11', 'Gowun Dodum', sans-serif;
-  --text: 'Gowun Dodum', 'Galmuri11', sans-serif;
-  --hand: 'Gaegu', 'Gowun Dodum', cursive;
+  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --title: 'Galmuri11', var(--sans);
+  --dot: var(--sans);
+  --text: var(--sans);
+  --hand: 'Gaegu', var(--sans);
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--text); color: var(--ink); line-height: 1.6; }
+body { margin: 0; font-family: var(--text); color: var(--ink); line-height: 1.6; letter-spacing: -.01em; }
+/* 한글 도트 글꼴은 제목·탭·버튼처럼 짧은 글에만 */
+:is(h2, h3, .tabs a, .btn, .now .meta .t, .hero-copy p, .spot .ko, .world-nav .ko, .world-nav .lead p, .letter legend, .back) { font-family: var(--title); letter-spacing: 0; }
 img { max-width: 100%; }
 .px { image-rendering: pixelated; image-rendering: crisp-edges; }
 a { color: inherit; }
