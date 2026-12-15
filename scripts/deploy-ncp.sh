@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 네이버클라우드 Object Storage에 사이트 파일 올리기 (S3 호환 API, AWS CLI 필요)
-# 사용법: AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... ./scripts/deploy-ncp.sh <버킷이름> [--dry-run]
+# 사용법: AWS_PROFILE=ncp ./scripts/deploy-ncp.sh <버킷이름> [--dryrun]   (키는 aws configure --profile ncp 로 내 컴퓨터에만 저장)
 set -euo pipefail
 
 BUCKET="${1:?버킷 이름을 적어 주세요. 예) ./scripts/deploy-ncp.sh educloud-www}"
