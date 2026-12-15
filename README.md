@@ -43,3 +43,6 @@ python3 -m http.server 8000
 ```
 python3 tools/pixelart.py
 ```
+
+## 기존 사이트 수집 자료
+기존 educloud.com(한·영·일)에서 모은 문구, 회사 정보, 사진, 로고, 원본 HTML은 `content/`, `assets/`, `archive/original-site/`에 있습니다. 폴더별 설명은 [docs/legacy-assets.md](docs/legacy-assets.md), 확인 필요 사항은 [docs/inventory.md](docs/inventory.md)를 보세요.
