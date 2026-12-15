@@ -215,6 +215,29 @@ def favicon_svg():
 
 
 # ---------- 대문 월드 ----------
+BANDS = [(0, '#1b1440'), (14, '#22185a'), (28, '#2d1d6e'), (42, '#3d2585'),
+         (54, '#57319a'), (66, '#7a43ad'), (76, '#a05bba'), (86, '#c77ac4'), (95, '#ec9dcb')]
+
+
+def sky(cv, W, H):
+    for i, (y0, c) in enumerate(BANDS):
+        y1 = BANDS[i + 1][0] if i + 1 < len(BANDS) else H
+        cv.rect(0, y0, W, y1 - y0, c)
+        if i > 0:
+            prev = BANDS[i - 1][1]
+            for x in range(0, W, 2):
+                cv.set(x + (y0 % 2), y0, prev)
+
+
+def sky_svg():
+    # 대문 양옆을 채우는 하늘 띠(가로 반복용). 월드 그림과 같은 띠 높이
+    cv = Canvas(36, 102)
+    sky(cv, 36, 102)
+    for (x, y, c) in [(5, 8, YELLOW), (22, 20, WHITE), (14, 34, '#b8c4ff'), (30, 4, WHITE), (8, 46, YELLOW), (26, 56, WHITE)]:
+        cv.set(x, y, c)
+    return svg(cv).replace('preserveAspectRatio="xMidYMid meet"', 'preserveAspectRatio="none"')
+
+
 def world_svg():
     W, H = 180, 102
     cv = Canvas(W, H)
@@ -467,3 +490,4 @@ if __name__ == '__main__':
     save('favicon.svg', favicon_svg())
     save('world.svg', world_svg())
     save('room.svg', room_svg())
+    save('sky.svg', sky_svg())

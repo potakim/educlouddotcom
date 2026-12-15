@@ -80,8 +80,9 @@ button { font: inherit; cursor: pointer; }
 .logo-slot { font-family: var(--dot); font-size: 11px; color: #b7a9e6; border: 1px dashed #5a4a9a; padding: 2px 6px; }
 .gate-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 
-.gate-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(#1b1440, #1b1440 50%, #ec9dcb 50%); }
-.world { position: relative; width: 100%; max-width: 1600px; aspect-ratio: 180 / 102; overflow: hidden; }
+.gate-main.fit { background: var(--sky-pos, 0 0) / var(--sky-size, auto) repeat-x url(../assets/img/sky.svg), linear-gradient(#1b1440 50%, #ec9dcb 50%); image-rendering: pixelated; }
+.gate-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(#1b1440 0%, #22185a 14%, #2d1d6e 28%, #3d2585 41%, #57319a 53%, #7a43ad 65%, #a05bba 75%, #c77ac4 85%, #ec9dcb 94%); }
+.world { position: relative; width: 100%; max-width: min(1700px, calc((100vh - 130px) * 1.765)); max-width: min(1700px, calc((100dvh - 130px) * 1.765)); aspect-ratio: 180 / 102; overflow: hidden; }
 .world > img.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-char { position: absolute; left: 46.67%; top: 74.5%; width: 6.67%; animation: hop 1.2s steps(2) infinite; cursor: pointer; }
 @keyframes hop { 50% { transform: translateY(-6%); } }
