@@ -47,3 +47,8 @@ python3 tools/pixelart.py
 
 ## 기존 사이트 수집 자료
 기존 educloud.com(한·영·일)에서 모은 문구, 회사 정보, 사진, 로고, 원본 HTML은 `content/`, `assets/`, `archive/original-site/`에 있습니다. 폴더별 설명은 [docs/legacy-assets.md](docs/legacy-assets.md), 확인 필요 사항은 [docs/inventory.md](docs/inventory.md)를 보세요.
+
+## 링크 미리보기 (카카오톡 등)
+- 제목은 `Educloud`, 썸네일은 `assets/img/og-image.png`(작업실 그림을 정사각형으로 자른 600×600)입니다.
+- 메신저는 절대 주소만 읽어서 `index.html`의 `og:image`·`twitter:image`가 `https://educlouddotcom.vercel.app/...`로 되어 있습니다. 최종 도메인이나 호스팅(네이버클라우드 등)이 정해지면 이 주소를 바꿔 주세요.
+- 카카오톡은 미리보기를 캐시합니다. 바뀐 내용이 안 보이면 카카오 개발자 사이트의 공유 디버거(developers.kakao.com/tool/debugger/sharing)에서 주소를 넣고 캐시를 초기화하세요.

@@ -136,7 +136,7 @@
         if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
       var title = document.querySelector('[data-panel="' + id + '"] [data-title]');
-      document.title = (title ? title.getAttribute('data-title') + ' · ' : '') + 'EDUCLOUD 미니홈';
+      document.title = (title && id !== ids[0] ? title.getAttribute('data-title') + ' · ' : '') + 'Educloud';
       // 탭이 화면 밖에 있으면(모바일에서 프로필 아래) 탭 위치로 올려 줌
       var tabs = document.querySelector('.tabs');
       if (scroll && tabs) {
