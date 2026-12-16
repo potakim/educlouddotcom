@@ -89,7 +89,7 @@ html { background: #1b1440; }
 .avatar-box img { width: 58%; animation: hop 1.4s steps(2) infinite; }
 .avatar-box .note { position: absolute; font-family: var(--pixel); font-size: 14px; color: var(--pink); animation: float 2.4s steps(3) infinite; }
 @keyframes float { 0% { transform: translateY(6px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
-.mood { margin: 0; font-family: var(--hand); font-size: 20px; line-height: 1.4; }
+.mood { margin: 0; font-family: var(--hand); font-size: 18px; line-height: 1.4; }
 .info { border-top: 3px dotted var(--lav-d); padding-top: 12px; font-family: var(--dot); font-size: 13px; line-height: 1.9; color: var(--body); }
 .info b { color: var(--ink); }
 .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 10px 14px; font-family: var(--dot); font-weight: 700; text-decoration: none; }
