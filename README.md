@@ -7,7 +7,7 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 대문. 밤하늘에 떠 있는 도트 섬 월드. 섬이나 이름표를 누르면 미니홈의 해당 탭으로 이동, Enter 키로 입장 |
-| `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · 소식통(`#news`) · Contact(`#contact`, 예전 `#guestbook` 주소도 열림) (`home.html#music` 처럼 바로 열 수 있음) |
+| `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · News(`#news`) · Contact(`#contact`, 예전 `#guestbook` 주소도 열림) (`home.html#music` 처럼 바로 열 수 있음) |
 | `css/site.css` | 전체 스타일 |
 | `js/site.js` | BGM(임시 칩튠), 탭, 사진 크게 보기, 방명록 문의 폼 |
 | `server/ncp-contact/` | 문의 폼 → 메일 전송용 네이버클라우드 Cloud Functions 코드 |
