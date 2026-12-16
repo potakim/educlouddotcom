@@ -202,7 +202,6 @@
 
     var say = function (msg, kind) { status.textContent = msg; status.className = 'status' + (kind ? ' ' + kind : ''); };
     var val = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
-    var topic = function () { var c = form.querySelector('[name="topic"]:checked'); return c ? c.value : ''; };
     var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
 
     form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target, false); });
@@ -219,27 +218,40 @@
       form.querySelector('.consent').classList.toggle('bad', !agree);
       if (first) { say('* 표시한 칸을 확인해 주세요.', 'err'); first.focus(); return; }
       if (!agree) { say('개인정보 수집·이용에 동의해 주셔야 보낼 수 있어요.', 'err'); form.elements.agree.focus(); return; }
-      if (val('_gotcha')) { form.classList.add('sent'); return; } // 스팸 봇
+      if (form.elements.botcheck && form.elements.botcheck.checked) { form.classList.add('sent'); return; } // 스팸 봇
 
-      var data = { topic: topic(), name: val('name'), company: val('company'), email: val('email'), phone: val('phone'), message: val('message'),
-        page: location.href.split('#')[0], _subject: '[홈페이지 문의] ' + (topic() ? topic() + ' · ' : '') + val('name') };
+      var data = { name: val('name'), company: val('company'), email: val('email'), message: val('message'),
+        page: location.href.split('#')[0], subject: '[홈페이지 문의] ' + val('name') };
       var endpoint = form.getAttribute('data-endpoint');
+      var key = form.getAttribute('data-key');
       var to = form.getAttribute('data-mailto');
 
-      var mailto = function () {
-        var body = (data.topic ? ['문의 종류: ' + data.topic] : []).concat(['이름: ' + data.name, '회사·소속: ' + (data.company || '-'), '이메일: ' + data.email]);
-        if (data.phone) body.push('연락처: ' + data.phone);
-        body = body.concat(['', data.message]).join('\n');
-        location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
-        say('메일 프로그램이 열리면 [보내기]를 눌러 주세요. 열리지 않으면 ' + to + ' 로 직접 보내 주세요.', 'ok');
+      var mailtoHref = function () {
+        var body = ['이름: ' + data.name, '회사·소속: ' + (data.company || '-'), '이메일: ' + data.email, '', data.message].join('\n');
+        return 'mailto:' + to + '?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
       };
 
-      if (!endpoint) { mailto(); return; }
+      if (!endpoint) {
+        location.href = mailtoHref();
+        say('메일 프로그램이 열리면 [보내기]를 눌러 주세요. 열리지 않으면 ' + to + ' 로 직접 보내 주세요.', 'ok');
+        return;
+      }
+
+      var fail = function () {
+        status.className = 'status err';
+        status.textContent = '전송에 실패했어요. 잠시 뒤 다시 시도하거나 ';
+        var a = document.createElement('a'); a.href = mailtoHref(); a.textContent = '메일 앱으로 보내기';
+        status.appendChild(a); status.appendChild(document.createTextNode('를 눌러 주세요.'));
+      };
+
+      var payload = { access_key: key, subject: data.subject, from_name: 'Educloud 홈페이지',
+        '이름': data.name, '회사·소속': data.company || '-', email: data.email, '내용': data.message, '보낸 페이지': data.page, botcheck: false };
 
       btn.disabled = true; say('편지를 보내는 중이에요…');
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); form.classList.add('sent'); say(''); card.querySelector('button').focus(); })
-        .catch(function () { say('전송에 실패했어요. 잠시 뒤 다시 시도하거나 ' + to + ' 로 메일을 보내 주세요.', 'err'); })
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error(j.message || ('HTTP ' + r.status)); }); })
+        .then(function () { form.classList.add('sent'); say(''); card.querySelector('button').focus(); })
+        .catch(fail)
         .then(function () { btn.disabled = false; });
     });
   }
