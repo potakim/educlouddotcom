@@ -170,6 +170,8 @@ p { margin: 0; }
 .stat b { display: block; font-family: var(--pixel); font-weight: 400; font-size: 20px; color: var(--yellow); margin-bottom: 8px; }
 .stat span { font-family: var(--dot); font-size: 13px; color: #c9bdf2; }
 .note-sm { font-size: 12px; color: var(--muted); }
+.mail-direct { margin: 0; display: inline-block; background: #fff3c4; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 8px 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.mail-direct a { color: var(--ink); font-weight: 800; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 
 .album { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
 .album button { padding: 0; border: 2px solid var(--ink); background: var(--lav); aspect-ratio: 1 / 1; overflow: hidden; display: block; }
@@ -249,7 +251,6 @@ p { margin: 0; }
 .sent-card b { font-family: var(--pixel); font-weight: 400; font-size: 14px; color: var(--pink); }
 @media (max-width: 640px) { .fields { grid-template-columns: 1fr; } .letter { padding: 16px; } }
 
-.mh-foot { text-align: center; padding-top: 2px; }
 
 @media (max-width: 900px) {
   .profile { position: static; }
@@ -281,8 +282,6 @@ p { margin: 0; }
 }
 
 /* ================= 개인정보처리방침 ================= */
-.mh-foot .policy-link { display: inline-block; background: rgba(27,20,64,.82); border: 2px solid var(--ink-d); padding: 4px 10px; font-family: var(--dot); font-size: 12px; color: #fff; text-decoration: none; }
-.mh-foot .policy-link:hover { color: var(--yellow); }
 .policy { background: #fff; border: 3px solid var(--ink); padding: clamp(18px, 4vw, 40px); width: 100%; color: var(--ink); }
 .policy h1 { margin: 0 0 8px; font-family: var(--title); font-size: clamp(22px, 3vw, 30px); }
 .policy .intro { color: var(--body); font-size: 15px; line-height: 1.8; margin: 0 0 8px; }
