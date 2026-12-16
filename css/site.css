@@ -146,8 +146,6 @@ button { font: inherit; cursor: pointer; }
 .avatar-box img { width: 58%; animation: hop 1.4s steps(2) infinite; }
 .avatar-box .note { position: absolute; font-family: var(--pixel); font-size: 14px; color: var(--pink); animation: float 2.4s steps(3) infinite; }
 @keyframes float { 0% { transform: translateY(6px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
-.bpm { display: flex; align-items: center; gap: 8px; font-family: var(--dot); font-size: 13px; color: var(--muted); }
-.bpm b { background: var(--ink); color: var(--yellow); font-family: var(--pixel); font-weight: 400; font-size: 10px; padding: 5px 8px; }
 .mood { margin: 0; font-family: var(--hand); font-size: 20px; line-height: 1.4; }
 .info { border-top: 3px dotted var(--lav-d); padding-top: 12px; font-family: var(--dot); font-size: 13px; line-height: 1.9; color: var(--body); }
 .info b { color: var(--ink); }
@@ -320,7 +318,6 @@ p { margin: 0; }
   .profile { padding: 14px; }
   .profile { display: grid; grid-template-columns: 96px 1fr; gap: 10px 14px; align-items: center; }
   .profile > .label:first-child, .profile .pick, .profile .info { display: none; }
-  .avatar-box { grid-row: span 2; }
   .avatar-box img { width: 70%; }
   .avatar-box .note { display: none; }
   .mood { font-size: 17px; grid-column: 2; }
