@@ -124,36 +124,6 @@
     }
   });
 
-  /* ---------- 대문: Enter 키로 입장 ---------- */
-  var gate = document.querySelector('[data-gate]');
-  if (gate) {
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !e.target.closest('a,button,input,textarea')) {
-        location.href = gate.getAttribute('data-gate');
-      }
-    });
-    // 월드 양옆 하늘을 월드 그림과 같은 축척으로 이어 붙임
-    var main = document.querySelector('.gate-main'), world = document.querySelector('.world');
-    if (main && world) {
-      var fit = function () {
-        var a = world.getBoundingClientRect(), b = main.getBoundingClientRect();
-        var h = a.height, w = h * 36 / 102;
-        main.style.setProperty('--sky-size', w + 'px ' + h + 'px');
-        main.style.setProperty('--sky-pos', ((a.left - b.left) % w) + 'px ' + (a.top - b.top) + 'px');
-        main.classList.add('fit');
-      };
-      fit();
-      window.addEventListener('resize', fit);
-    }
-    // 이름표에 마우스를 올리면 해당 섬이 들썩
-    document.querySelectorAll('.hit').forEach(function (h) {
-      var spot = document.getElementById(h.getAttribute('data-spot'));
-      if (!spot) return;
-      h.addEventListener('mouseenter', function () { spot.classList.add('lit'); });
-      h.addEventListener('mouseleave', function () { spot.classList.remove('lit'); });
-    });
-  }
-
   /* ---------- 미니홈 탭 ---------- */
   var panels = document.querySelectorAll('[data-panel]');
   if (panels.length) {

@@ -31,7 +31,7 @@ export AWS_SECRET_ACCESS_KEY=...    # Secret Key
 - 기존 사이트를 운영 중이면, 새 엣지에서 동작을 확인한 뒤 DNS를 바꾸세요.
 
 ## 5. 배포 후 확인
-- `/`와 `/home.html#music`이 열리는지 확인합니다.
+- `/`, `/#music`, `/privacy.html`이 열리는지 확인합니다.
 - 글꼴과 사진이 보이는지 확인합니다.
 - BGM 재생과 방명록 폼 전송을 확인합니다.
 - 파일을 고친 뒤에는 Global Edge에서 캐시 퍼지(purge)를 해야 바로 반영됩니다.

@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 command -v aws >/dev/null || { echo "AWS CLI가 필요해요: https://aws.amazon.com/cli/"; exit 1; }
 
 COMMON=(--endpoint-url "$ENDPOINT" --acl public-read --delete
-  --exclude '*' --include 'index.html' --include 'home.html' --include 'css/*' --include 'js/*' --include 'assets/*'
+  --exclude '*' --include 'index.html' --include 'home.html' --include 'privacy.html' --include 'css/*' --include 'js/*' --include 'assets/*'
   --exclude '*.md' --exclude '*LICENSE' $DRY)
 
 # 1) 글꼴·이미지·사진: 오래 캐시 (30일)
@@ -24,7 +24,7 @@ aws s3 sync . "s3://$BUCKET" --endpoint-url "$ENDPOINT" --acl public-read $DRY \
   --exclude '*' --include 'css/*' --include 'js/*' --cache-control 'public, max-age=86400'
 
 # 3) HTML: 짧게 (5분), 마지막에 올려서 새 자산이 먼저 준비되게 함
-for f in index.html home.html; do
+for f in index.html home.html privacy.html; do
   aws s3 cp "$f" "s3://$BUCKET/$f" --endpoint-url "$ENDPOINT" --acl public-read $DRY \
     --content-type 'text/html; charset=utf-8' --cache-control 'public, max-age=300'
 done
