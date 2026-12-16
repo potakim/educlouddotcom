@@ -18,7 +18,7 @@ const https = require('https');
 
 const MAIL_HOST = 'mail.apigw.ntruss.com';
 const MAIL_PATH = '/api/v1/mails';
-const TOPICS = ['AI 음악 제작', '신청곡', '클라우드 컨설팅', '파트너스·제휴', '기타'];
+const TOPICS = ['AI 음악 제작', '클라우드 컨설팅', '파트너스·제휴', '기타'];
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
