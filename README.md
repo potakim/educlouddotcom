@@ -1,13 +1,14 @@
 # EDUCLOUD 홈페이지
 
-에듀클라우드닷컴(주) 새 홈페이지. 2차 시안(E 대문 · F 뮤직룸 미니홈)을 바탕으로 만든 정적 사이트입니다.
+에듀클라우드닷컴(주) 새 홈페이지. 2차 시안(F 뮤직룸 미니홈)을 바탕으로 만든 정적 사이트입니다. 12/16 요청으로 대문 페이지를 없애고, 대문의 도트 섬 월드 그림을 미니홈 전체 배경으로 옮겼습니다.
 빌드 과정 없이 HTML/CSS/JS 파일만으로 동작합니다. 네이버클라우드 Object Storage + Global Edge 배포 방법은 [docs/deploy-ncp.md](docs/deploy-ncp.md)에 있습니다.
 
 ## 구성
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 대문. 밤하늘에 떠 있는 도트 섬 월드. 섬이나 이름표를 누르면 미니홈의 해당 탭으로 이동, Enter 키로 입장 |
-| `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · News(`#news`) · Contact(`#contact`, 예전 `#guestbook` 주소도 열림) (`home.html#music` 처럼 바로 열 수 있음) |
+| `index.html` | 미니홈(뮤직룸). 사이트 첫 화면. 탭: 홈 · AI 음악 · 클라우드 · News(`#news`) · Contact(`#contact`, 예전 `#guestbook` 주소도 열림) (`/#music` 처럼 바로 열 수 있음). 배경은 `assets/img/world.svg` |
+| `home.html` | 예전 주소용. `home.html#music` 같은 링크를 `/#music`으로 넘겨 줌 |
+| `privacy.html` | 개인정보처리방침. 미니홈 푸터와 문의 폼 동의 문구에서 연결 |
 | `css/site.css` | 전체 스타일 |
 | `js/site.js` | BGM(임시 칩튠), 탭, 사진 크게 보기, 방명록 문의 폼 |
 | `server/ncp-contact/` | 문의 폼 → 메일 전송용 네이버클라우드 Cloud Functions 코드 |
@@ -26,12 +27,12 @@ python3 -m http.server 8000
 
 ## 자료가 오면 바꿀 곳 (`[대괄호]`로 표시)
 - **AI 음악 샘플 곡**: 12/16 요청으로 AI 음악 탭의 JUKEBOX(샘플 듣기)를 뺐습니다. 지금은 상단 BGM 버튼에서 임시 칩튠만 나옵니다. 샘플을 다시 싣게 되면 `<li data-track data-src="파일경로">` 형태로 넣으면 `js/site.js`가 재생합니다.
-- **로고**: `index.html`의 `로고 자리`
+- **로고**: `index.html` 왼쪽 위 `EDUCLOUD` 글자(`.brand-mh`) 자리에 로고 이미지를 넣기
 - **연락처**: 사업자등록번호 `[000-00-00000]`. 전화번호는 12/16 요청으로 싣지 않음 (이메일은 world@educloud.com 으로 확정)
 - **주소**: 논현로85길 46, 6층(메가존빌딩) 임시값
 - **방문자 수** TODAY/TOTAL `[0]`: 집계 기능 연결 전
 - **방명록 문의 폼**: 비공개 문의 폼입니다. 지금은 방문자의 메일 프로그램을 열어 world@educloud.com 으로 보내게 하고, 폼 서비스나 네이버클라우드 함수 주소를 `data-endpoint`에 넣으면 바로 전송됩니다. → [docs/contact-form.md](docs/contact-form.md)
-- **개인정보 보유 기간** `[1년]`: 회사 정책에 맞게 정하기
+- **개인정보처리방침** (`privacy.html`): 보유 기간은 "문의 처리 완료 후 1년"으로 확정(12/16). 남은 자리표시는 보호책임자 성명·직책, 처리 위탁 업체, 시행일
 - **클라우드 탭 수치**(2,500 · 80 · 520 · 60): 기존 사이트 값
 - **영어·일본어 페이지**: 메뉴에 자리만 있음(준비 중)
 

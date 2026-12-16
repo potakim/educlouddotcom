@@ -4,98 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EDUCLOUD · 음악이 흐르는 구름 위 작은 세계</title>
-<meta name="claude:search" content="에듀클라우드닷컴 새 홈페이지의 대문. 밤하늘에 떠 있는 도트 섬 월드에서 음악 스튜디오, 클라우드 타워, 새 소식, 문의 섬을 눌러 미니홈으로 들어간다. 픽셀 아트와 레트로 게임 화면 같은 미니홈피 감성 웹사이트.">
-<meta name="description" content="에듀클라우드닷컴의 AI 음악 스튜디오. 소설 속 장면을 노래로, 수업을 리듬으로. 구름 위 도트 월드에서 AI로 만든 소리를 들어 보세요.">
-<meta property="og:title" content="EDUCLOUD · 음악이 흐르는 구름 위 작은 세계">
-<meta property="og:description" content="에듀클라우드닷컴의 AI 음악 스튜디오와 클라우드 컨설팅">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#1b1440">
+<meta name="claude:search" content="에듀클라우드닷컴 미니홈 뮤직룸. 밤하늘 도트 섬 월드 배경 위, 도트 작업실 그림 아래 AI 음악, 클라우드 컨설팅, News, Contact 탭을 오가며 본다. 분홍 테두리의 레트로 미니홈피 스타일 회사 홈페이지.">
+<meta name="description" content="에듀클라우드닷컴 미니홈. 이야기를 노래로 바꾸는 AI 음악 스튜디오와 교육 현장에 맞춘 클라우드 컨설팅, 새 소식과 문의.">
+<meta property="og:title" content="EDUCLOUD 미니홈 · 뮤직룸">
+<meta property="og:description" content="이야기를 노래로 바꾸는 AI 음악 스튜디오, 에듀클라우드닷컴">
+<meta name="theme-color" content="#2a1f5c">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="css/fonts-korean.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body class="gate" data-gate="home.html#home">
-<a class="skip" href="#world-menu">메뉴로 바로가기</a>
+<body class="mh">
+<a class="skip" href="#room">본문으로 바로가기</a>
+<div class="mh-wrap">
 
-<header class="gate-head">
-  <a class="brand" href="index.html" aria-label="EDUCLOUD 대문">
-    <img class="px" src="assets/img/avatar.svg" alt="" width="30" height="32">
-    <span class="name">EDUCLOUD</span>
-    <!-- 로고 원본을 받으면 이 자리표시를 로고 이미지로 바꿉니다 -->
-    <span class="logo-slot">로고 자리</span>
-  </a>
-  <div class="bgm">
-    <span class="tag">BGM</span>
-    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="title">[AI 음악 샘플 곡 자리] · 임시 칩튠</span>
-    <button class="play" type="button" data-bgm-toggle aria-pressed="false" aria-label="배경음악 재생/정지">
-      <svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg>
-      <svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg>
-    </button>
-  </div>
-  <div class="gate-right">
-    <!-- 방문자 수는 집계 기능을 붙이면 채웁니다 -->
+  <div class="mh-top">
+    <a class="brand-mh" href="#home" aria-label="EDUCLOUD 홈">EDUCLOUD</a>
     <div class="counter"><span>TODAY <b>[0]</b></span><span class="total">TOTAL <b>[0]</b></span></div>
-    <nav class="lang" aria-label="언어">
-      <a href="index.html" aria-current="page">KO</a><span aria-hidden="true">·</span>
-      <span aria-disabled="true" title="영어 페이지 준비 중">EN</span><span aria-hidden="true">·</span>
-      <span aria-disabled="true" title="일본어 페이지 준비 중">JP</span>
-    </nav>
-  </div>
-</header>
-
-<main class="gate-main" id="main">
-  <div class="world">
-    <img class="scene px" src="assets/img/world.svg" alt="밤하늘에 떠 있는 도트 섬들. 가운데 헤드폰 간판을 단 음악 스튜디오, 왼쪽에 구름을 얹은 클라우드 타워, 오른쪽에 갤러리와 우체통 섬이 있다.">
-
-    <!-- 섬 위 클릭 영역 -->
-    <a class="hit" href="home.html#music" data-spot="spot-music" style="left:33%;top:22%;width:36%;height:42%" aria-label="AI 음악 스튜디오로 가기"></a>
-    <a class="hit" href="home.html#cloud" data-spot="spot-cloud" style="left:9%;top:26%;width:16%;height:40%" aria-label="클라우드 컨설팅으로 가기"></a>
-    <a class="hit" href="home.html#news" data-spot="spot-news" style="left:74%;top:38%;width:19%;height:24%" aria-label="News로 가기"></a>
-    <a class="hit" href="home.html#contact" data-spot="spot-guest" style="left:70%;top:70%;width:12%;height:20%" aria-label="문의하기로 가기"></a>
-    <img class="hero-char px" src="assets/img/avatar.svg" alt="" aria-hidden="true" onclick="location.href='home.html#home'">
-
-    <a id="spot-music" class="spot main" href="home.html#music" style="left:50%;top:6%">
-      <span class="en">MUSIC STUDIO</span><span class="ko">AI 음악 스튜디오 · 들으러 가기</span>
-    </a>
-    <a id="spot-cloud" class="spot" href="home.html#cloud" style="left:16.5%;top:13%">
-      <span class="en">CLOUD TOWER</span><span class="ko">클라우드 컨설팅</span>
-    </a>
-    <a id="spot-news" class="spot" href="home.html#news" style="left:84%;top:24%">
-      <span class="en">NEWS</span><span class="ko">새 소식</span>
-    </a>
-    <a id="spot-guest" class="spot" href="home.html#contact" style="left:89%;top:72%">
-      <span class="en">CONTACT</span><span class="ko">문의하기</span>
-    </a>
-
-    <div class="hero-copy">
-      <h1>EDUCLOUD</h1>
-      <p>음악이 흐르는 구름 위 작은 세계.<br>AI로 만든 소리를 들으러 오세요.</p>
-    </div>
-
-    <a class="enter" href="home.html#home">PRESS ENTER
-      <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#2d1b5e"/></svg>
-    </a>
   </div>
 
-  <!-- 작은 화면용 메뉴 -->
-  <nav class="world-nav" id="world-menu" aria-label="월드 메뉴">
-    <div class="lead"><h1>EDUCLOUD</h1><p>음악이 흐르는 구름 위 작은 세계.<br>AI로 만든 소리를 들으러 오세요.</p></div>
-    <a class="card main" href="home.html#music"><span class="en">MUSIC STUDIO</span><span class="ko">AI 음악 스튜디오</span></a>
-    <a class="card" href="home.html#cloud"><span class="en">CLOUD TOWER</span><span class="ko">클라우드 컨설팅</span></a>
-    <a class="card" href="home.html#news"><span class="en">NEWS</span><span class="ko">새 소식</span></a>
-    <a class="card" href="home.html#contact"><span class="en">CONTACT</span><span class="ko">문의하기</span></a>
-  </nav>
-</main>
+  <div class="frame">
 
-<footer class="gate-foot">
-  <span>에듀클라우드닷컴(주) · 서울 강남구 논현로85길 46, 6층 (역삼동, 메가존빌딩)</span>
-  <a href="mailto:world@educloud.com" style="color:inherit">world@educloud.com</a>
-  <span>© EduCloud.com Co., Ltd.</span>
-</footer>
+    <!-- 왼쪽 프로필 -->
+    <aside class="profile" aria-label="프로필">
+      <div class="label">PROFILE</div>
+      <div class="avatar-box">
+        <img class="px" src="assets/img/avatar.svg" alt="헤드폰을 쓴 구름 머리 캐릭터">
+        <span class="note" style="left:18%;top:22%" aria-hidden="true">♪</span>
+        <span class="note" style="right:16%;top:34%;animation-delay:1.2s;color:#5b7cfa" aria-hidden="true">♫</span>
+      </div>
+      <p class="mood">구름 위 작은 방에서<br>AI랑 같이 음악 만드는 중.<br>신청곡 받아요!</p>
+      <div class="info">
+        <div><b>EDUCLOUD</b> · since 2015</div>
+        <div>에듀클라우드닷컴(주)</div>
+      </div>
+      <a class="btn" href="#contact">음악 제작 의뢰하기</a>
+      <div class="label pick">TODAY'S PICK</div>
+      <ul class="today-list pick">
+        <li><a href="#music">소설이 노래가 되는 순간</a></li>
+        <li><a href="#music">수업에서 쓰는 AI 음악</a></li>
+        <li><a href="#news">새 소식 2건</a></li>
+      </ul>
+    </aside>
 
+    <!-- 오른쪽 방 -->
+    <main class="room" id="room">
+      <div class="room-head">
+        <h1>MUSIC ROOM</h1>
+        <div class="bgm">
+          <span class="tag">BGM</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="title">[샘플 곡 자리] · 임시 칩튠</span>
+          <button class="play" type="button" data-bgm-toggle aria-pressed="false" aria-label="배경음악 재생/정지">
+            <svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg>
+            <svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="미니홈 메뉴">
+        <a href="#home">홈</a>
+        <a href="#music" class="hot">AI 음악</a>
+        <a href="#cloud">클라우드</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- ===== 홈 ===== -->
+      <section class="panel" id="tab-home" data-panel="home" aria-labelledby="home-title">
+        <img class="scene-room px" src="assets/img/room.svg" alt="도트로 그린 음악 작업실. 건반과 모니터가 놓인 책상, 스피커 두 대, 구름을 얹은 서버 랙, 창밖 밤하늘이 보인다." width="1280" height="672">
+        <div class="now">
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="meta">
+            <span class="k">NOW PLAYING</span>
+            <span class="t">[대표 샘플 곡 자리]</span>
+            <span class="s">곡을 받기 전까지 임시 칩튠 BGM이 나와요</span>
+          </div>
+          <button class="play" type="button" data-bgm-toggle aria-pressed="false" aria-label="배경음악 재생/정지">
+            <svg class="i-play" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1v6H2zM3 2h1v4H3zM4 3h1v2H4z" fill="#fff"/></svg>
+            <svg class="i-pause" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h1.5v6H2zM4.5 1H6v6H4.5z" fill="#fff"/></svg>
+          </button>
+        </div>
+        <div>
+          <div class="sec-title">WELCOME</div>
+          <h2 id="home-title" data-title="홈">소설 속 장면은 노래로, 수업은 리듬으로</h2>
+        </div>
+        <p class="lead">에듀클라우드는 2015년부터 학교와 교육 기업 곁에서 클라우드를 만들어 왔습니다. 그 시간 동안 쌓은 사람과 이야기 위에서, 이제는 AI로 음악을 만듭니다. 책 한 권의 감정, 한 시간의 수업, 하나의 브랜드에 어울리는 소리를 찾아 드려요.</p>
+        <div class="grid sm">
+          <a class="card link lav" href="#music"><span class="k">MUSIC</span><h3>AI 음악</h3><p>이야기를 노래로 바꾸는 스튜디오</p></a>
+          <a class="card link lav" href="#cloud"><span class="k">CLOUD</span><h3>클라우드</h3><p>교육 현장에 맞춘 컨설팅</p></a>
+          <a class="card link lav" href="#contact"><span class="k">CONTACT</span><h3>Contact</h3><p>신청곡과 제작 문의를 편지로</p></a>
+        </div>
+        <div>
+          <div class="sec-title">NEWS · 최근 소식</div>
+        </div>
+        <ul class="today-list" style="font-size:14px">
+          <li><a href="#news">2026.11.03 · KL매니지먼트와 AI 음악으로 한국 문학 해외 홍보 협력</a></li>
+          <li><a href="#news">2026.05.19 · 고파(모두의음악)와 AI 기반 음악교육 협력</a></li>
+        </ul>
+      </section>
+
+      <!-- ===== AI 음악 ===== -->
+      <section class="panel" id="tab-music" data-panel="music" aria-labelledby="music-title">
+        <div>
+          <div class="sec-title">MUSIC STUDIO · AI MUSIC</div>
+          <h2 id="music-title" data-title="AI 음악">이야기를 노래로 바꾸는 AI 음악 스튜디오</h2>
+        </div>
+        <p class="lead">에듀클라우드닷컴은 자체 AI 음악 제작 기술로 음악을 만듭니다. 소설 속 인물과 장면을 노래로 다시 풀어내고, 교실에서 직접 만들어 보는 음악 수업을 설계하고, 그렇게 태어난 곡을 음원으로 세상에 내보냅니다.</p>
+
+        <div class="grid two">
+          <article class="card">
+            <span class="k">TRACK 01 · BOOK × MUSIC</span>
+            <h3>소설이 노래가 되는 순간</h3>
+            <p>소설 속 인물, 결정적인 장면, 작품이 남기는 메시지를 노래로 옮깁니다. 출판 저작권 에이전시 KL매니지먼트와 함께 해외 판권이 계약된 작품의 영문 홍보 음악을 만들고, 신작에는 첫 관심을, 오래된 작품에는 다시 읽힐 계기를 더합니다.</p>
+          </article>
+          <article class="card">
+            <span class="k">TRACK 02 · CLASS × MUSIC</span>
+            <h3>수업에서 쓰는 AI 음악</h3>
+            <p>음악교육 플랫폼 ‘모두의음악’을 운영하는 고파와 함께 교육 현장에서 쓸 수 있는 AI 음악교육 모델을 다듬고 있습니다. AI를 새 도구로 배우는 데서 멈추지 않고, 학생이 직접 만들어 보는 수업을 목표로 합니다.</p>
+          </article>
+          <article class="card">
+            <span class="k">TRACK 03 · RELEASE</span>
+            <h3>음원과 IP로 넓히기</h3>
+            <p>교육 과정에서 쌓인 콘텐츠와 AI 음악을 음원 플랫폼에 선보이고, 케이팝 IP 사업과 해외 시장으로 이어 갑니다.</p>
+          </article>
+          <article class="card">
+            <span class="k">TRACK 04 · CUSTOM</span>
+            <h3>맞춤 음악 제작</h3>
+            <p>영상, 광고, 앱, 행사에 어울리는 음악을 의뢰에 맞춰 만듭니다. <span class="ph">[가격·문의 방식은 자료를 받으면 채웁니다]</span></p>
+          </article>
+        </div>
+
+        <div class="sec-title">HOW WE MAKE · 제작 과정</div>
+        <div class="grid sm">
+          <div class="step"><span class="k">STEP 1</span><b>상담</b><span>용도, 분위기, 길이</span></div>
+          <div class="step"><span class="k">STEP 2</span><b>제작</b><span>AI 생성과 편곡</span></div>
+          <div class="step"><span class="k">STEP 3</span><b>수정</b><span>피드백 반영</span></div>
+          <div class="step"><span class="k">STEP 4</span><b>납품</b><span>음원 파일과 사용 안내</span></div>
+        </div>
+        <a class="btn pink" href="#contact" style="align-self:flex-start">신청곡 · 제작 문의 남기기</a>
+      </section>
+
+      <!-- ===== 클라우드 ===== -->
+      <section class="panel" id="tab-cloud" data-panel="cloud" aria-labelledby="cloud-title">
+        <div>
+          <div class="sec-title blue">CLOUD TOWER</div>
+          <h2 id="cloud-title" data-title="클라우드">교육 현장에 맞춘 클라우드 컨설팅</h2>
+        </div>
+        <p class="lead">공공기관, 초·중·고, 대학, 교육 스타트업이 각자의 환경에 맞는 클라우드를 쓰도록 돕습니다. AWS, Google Cloud를 비롯한 국내외 클라우드의 추천부터 설계, 운영까지 함께합니다.</p>
+        <div class="grid">
+          <div class="card blue"><h3>서비스 수준에 맞는 컨설팅</h3><p>클라우드 추천에 그치지 않고 컨설팅과 매니지드 서비스로 서비스 환경에 꼭 맞게 맞춥니다.</p></div>
+          <div class="card blue"><h3>비용 절감</h3><p>비싼 구성 대신 맞춤 구성으로 적은 비용에 높은 효율을 내도록 돕습니다.</p></div>
+          <div class="card blue"><h3>서비스 설계</h3><p>기존 서비스와 새 서비스를 관리 포인트와 성장 포인트에 맞춰 설계합니다.</p></div>
+          <div class="card blue"><h3>전문가 그룹 지원</h3><p>분야별 클라우드 전문가와 함께 장애를 빠르게 해결하고 수시로 배울 수 있습니다.</p></div>
+          <div class="card blue"><h3>글로벌 협력</h3><p>에듀클라우드 월드로 만든 국내외 네트워크로 서비스 홍보와 기술 협력을 잇습니다.</p></div>
+          <div class="card blue"><h3>기술지원 24x7x365</h3><p>언제든 안전하게 기술지원을 받을 수 있습니다.</p></div>
+        </div>
+
+        <div class="sec-title blue">NETWORK · 함께하는 자리</div>
+        <div class="grid two">
+          <div class="card"><span class="k">PARTNERS</span><h3>에듀클라우드 파트너스</h3><p>출판사, 스타트업, 교육 기업이 모여 네트워킹과 기술 정보를 나누며 함께 성장하는 연회원제 모임입니다.</p></div>
+          <div class="card"><span class="k">CONFERENCE</span><h3>에듀클라우드 월드</h3><p>국내 대표 교육 분야 컨퍼런스 가운데 하나로, 국내외 교육 기업과 연사가 한자리에 모입니다.</p></div>
+          <div class="card"><span class="k">MEETUP</span><h3>파트너스 데이</h3><p>매달 작은 규모로 모여 교육 서비스의 고민과 기술을 함께 이야기합니다.</p></div>
+          <div class="card"><span class="k">DIGITAL BADGE</span><h3>디지털배지</h3><p>블록스푼의 칼리지스와 손잡고, 교육기관과 교육 기업이 학습 성과를 검증 가능한 디지털배지로 발급하고 관리하도록 연결합니다.</p></div>
+        </div>
+        <!-- 아래 수치는 기존 사이트 값입니다. 최신 수치를 받으면 바꿔 주세요. -->
+        <div class="stats">
+          <div class="stat"><b>2,500</b><span>참가자</span></div>
+          <div class="stat"><b>80</b><span>연사</span></div>
+          <div class="stat"><b>520</b><span>교육 기업</span></div>
+          <div class="stat"><b>60</b><span>파트너</span></div>
+        </div>
+      </section>
+
+      <!-- ===== News ===== -->
+      <section class="panel" id="tab-news" data-panel="news" aria-labelledby="news-title">
+        <div>
+          <div class="sec-title">NEWS</div>
+          <h2 id="news-title" data-title="News">구름 위 새 소식</h2>
+        </div>
+        <ul class="diary">
+          <li>
+            <span class="date">2026<b>11.03</b></span>
+            <h3><a href="https://zdnet.co.kr/view/?no=20261103221503" target="_blank" rel="noopener">KL매니지먼트와 AI 음악으로 한국 문학 해외 홍보</a></h3>
+            <p>한국 문학의 해외 판권을 중개해 온 출판 저작권 에이전시 KL매니지먼트와 업무협약을 맺었습니다. 소설 속 인물과 장면, 메시지를 AI 음악으로 재해석해 해외 판권이 계약된 작품의 영문 홍보 음악을 만들고, 신인 소설 작가 발굴과 음원 수익화까지 함께 넓혀 갑니다.</p>
+            <span class="src">지디넷코리아 보도</span>
+          </li>
+          <li>
+            <span class="date">2026<b>05.19</b></span>
+            <h3><a href="https://zdnet.co.kr/view/?no=20260519192332" target="_blank" rel="noopener">고파(모두의음악)와 AI 기반 음악교육 협력</a></h3>
+            <p>음악교육 플랫폼 ‘모두의음악’을 운영하는 고파와 MOU를 맺었습니다. AI 음악교육 모델을 함께 개발하고, 교육과 문화를 잇는 콘텐츠 기획·제작·유통, 케이팝 IP 사업화, 해외 진출을 위한 음악 플랫폼 연구를 함께합니다.</p>
+            <span class="src">지디넷코리아 보도</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== Contact ===== -->
+      <section class="panel" id="tab-contact" data-panel="contact" aria-labelledby="contact-title">
+        <div class="sec-title green" id="contact-title" data-title="Contact">CONTACT</div>
+        <p class="lead">신청곡, AI 음악 제작, 클라우드 컨설팅, 제휴 문의 모두 좋아요. 남겨 주신 글은 공개되지 않고 담당자 메일함으로 바로 전달돼요.</p>
+
+        <!--
+          문의 전송 설정
+          - data-endpoint 가 비어 있으면: 방문자의 메일 프로그램이 열리고 data-mailto 주소로 내용이 채워집니다.
+          - 폼 서비스(예: Formspree)나 네이버클라우드 Cloud Functions 주소를 data-endpoint 에 넣으면
+            그 주소로 JSON을 보내고, 화면에서 바로 "전송 완료"를 보여 줍니다. (docs/contact-form.md 참고)
+        -->
+        <form class="letter" data-contact data-endpoint="" data-mailto="world@educloud.com" novalidate>
+          <div class="letter-head">
+            <span class="to">TO. EDUCLOUD</span>
+            <img class="stamp px" src="assets/img/stamp.svg" alt="" width="56" height="64">
+          </div>
+
+          <div class="fields">
+            <label class="f"><span>이름 <b class="req" aria-hidden="true">*</b></span>
+              <input name="name" required maxlength="40" autocomplete="name" placeholder="홍길동"></label>
+            <label class="f"><span>회사·소속</span>
+              <input name="company" maxlength="60" autocomplete="organization" placeholder="(선택)"></label>
+            <label class="f"><span>이메일 <b class="req" aria-hidden="true">*</b></span>
+              <input name="email" type="email" required maxlength="100" autocomplete="email" placeholder="답장 받을 주소"></label>
+            <label class="f wide"><span>내용 <b class="req" aria-hidden="true">*</b></span>
+              <textarea name="message" required maxlength="3000" rows="6" placeholder="용도, 분위기, 일정처럼 생각해 둔 것을 편하게 적어 주세요."></textarea></label>
+          </div>
+
+          <!-- 스팸 방지용 칸: 사람에게는 보이지 않습니다 -->
+          <label class="hp" aria-hidden="true">비워 두세요 <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+
+          <div class="consent">
+            <label><input type="checkbox" name="agree" required> <span>개인정보 수집·이용에 동의합니다 <b class="req" aria-hidden="true">*</b></span></label>
+            <details>
+              <summary>자세히 보기</summary>
+              <p>수집 항목: 이름, 이메일(필수), 회사·소속(선택)<br>
+              이용 목적: 문의 확인과 답변<br>
+              보유 기간: 문의 처리 완료 후 1년간 보관하고 지체 없이 파기<br>
+              동의하지 않으셔도 되지만, 그 경우 문의를 접수할 수 없어요. <a href="privacy.html">개인정보처리방침</a></p>
+            </details>
+          </div>
+
+          <div class="send">
+            <button type="submit" class="btn pink">편지 보내기 ✉</button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <p class="note-sm">메일로 바로 보내셔도 좋아요: <a href="mailto:world@educloud.com">world@educloud.com</a></p>
+
+      </section>
+    </main>
+  </div>
+
+  <footer class="mh-foot">
+    에듀클라우드닷컴(주) · 서울 강남구 논현로85길 46, 6층 (역삼동, 메가존빌딩)<br>
+    사업자등록번호 <span>[000-00-00000]</span> · <span>world@educloud.com</span> · © EduCloud.com Co., Ltd.<br>
+    <a class="policy-link" href="privacy.html"><b>개인정보처리방침</b></a>
+  </footer>
+</div>
 <script src="js/site.js"></script>
 </body>
 </html>
