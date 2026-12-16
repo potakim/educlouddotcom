@@ -35,7 +35,7 @@ function sign(method, uri, timestamp, accessKey, secretKey) {
 function validate(p) {
   if (clip(p._gotcha, 10)) return { spam: true };
   const d = {
-    topic: TOPICS.includes(p.topic) ? p.topic : '기타',
+    topic: TOPICS.includes(p.topic) ? p.topic : '',
     name: clip(p.name, 40), company: clip(p.company, 60),
     email: clip(p.email, 100), phone: clip(p.phone, 30),
     message: clip(p.message, 3000), page: clip(p.page, 200),
@@ -62,7 +62,7 @@ function sendMail(env, d) {
   const payload = JSON.stringify({
     senderAddress: env.SENDER_ADDRESS,
     senderName: '에듀클라우드 홈페이지',
-    title: `[홈페이지 문의] ${d.topic} · ${d.name}`,
+    title: `[홈페이지 문의] ${d.topic ? d.topic + ' · ' : ''}${d.name}`,
     body: mailBody(d),
     recipients: [{ address: env.TO_ADDRESS || 'world@educloud.com', name: '에듀클라우드 담당자', type: 'R' }],
     individual: true,

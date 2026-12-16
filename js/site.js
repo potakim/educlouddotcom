@@ -232,7 +232,7 @@
 
     var say = function (msg, kind) { status.textContent = msg; status.className = 'status' + (kind ? ' ' + kind : ''); };
     var val = function (n) { var el = form.elements[n]; return el ? String(el.value || '').trim() : ''; };
-    var topic = function () { var c = form.querySelector('[name="topic"]:checked'); return c ? c.value : '기타'; };
+    var topic = function () { var c = form.querySelector('[name="topic"]:checked'); return c ? c.value : ''; };
     var mark = function (el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); };
 
     form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') mark(e.target, false); });
@@ -252,13 +252,14 @@
       if (val('_gotcha')) { form.classList.add('sent'); return; } // 스팸 봇
 
       var data = { topic: topic(), name: val('name'), company: val('company'), email: val('email'), phone: val('phone'), message: val('message'),
-        page: location.href.split('#')[0], _subject: '[홈페이지 문의] ' + topic() + ' · ' + val('name') };
+        page: location.href.split('#')[0], _subject: '[홈페이지 문의] ' + (topic() ? topic() + ' · ' : '') + val('name') };
       var endpoint = form.getAttribute('data-endpoint');
       var to = form.getAttribute('data-mailto');
 
       var mailto = function () {
-        var body = ['문의 종류: ' + data.topic, '이름: ' + data.name, '회사·소속: ' + (data.company || '-'), '이메일: ' + data.email,
-          '연락처: ' + (data.phone || '-'), '', data.message].join('\n');
+        var body = (data.topic ? ['문의 종류: ' + data.topic] : []).concat(['이름: ' + data.name, '회사·소속: ' + (data.company || '-'), '이메일: ' + data.email]);
+        if (data.phone) body.push('연락처: ' + data.phone);
+        body = body.concat(['', data.message]).join('\n');
         location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body);
         say('메일 프로그램이 열리면 [보내기]를 눌러 주세요. 열리지 않으면 ' + to + ' 로 직접 보내 주세요.', 'ok');
       };
