@@ -159,6 +159,7 @@
   if (panels.length) {
     var ids = Array.prototype.map.call(panels, function (p) { return p.getAttribute('data-panel'); });
     var show = function (id, scroll) {
+      if (id === 'guestbook') id = 'contact'; // 예전 주소
       if (ids.indexOf(id) < 0) id = ids[0];
       panels.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === id); });
       document.querySelectorAll('.tabs a').forEach(function (a) {

@@ -7,15 +7,15 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 대문. 밤하늘에 떠 있는 도트 섬 월드. 섬이나 이름표를 누르면 미니홈의 해당 탭으로 이동, Enter 키로 입장 |
-| `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · 사진첩 · 파트너스 · 다이어리 · 방명록 (`home.html#music` 처럼 바로 열 수 있음) |
+| `home.html` | 미니홈(뮤직룸). 탭: 홈 · AI 음악 · 클라우드 · 소식통(`#news`) · Contact(`#contact`, 예전 `#guestbook` 주소도 열림) (`home.html#music` 처럼 바로 열 수 있음) |
 | `css/site.css` | 전체 스타일 |
 | `js/site.js` | BGM(임시 칩튠), 탭, 사진 크게 보기, 방명록 문의 폼 |
 | `server/ncp-contact/` | 문의 폼 → 메일 전송용 네이버클라우드 Cloud Functions 코드 |
 | `scripts/deploy-ncp.sh` | 네이버클라우드 Object Storage 업로드 스크립트 |
 | `docs/` | [문의 폼 연결](docs/contact-form.md), [네이버클라우드 배포](docs/deploy-ncp.md) 안내 |
 | `assets/img/` | 도트 그림 SVG (`tools/pixelart.py`로 생성) |
-| `assets/photos/` | 기존 사이트 행사 사진 31장 (큰 사진 + 정사각 썸네일) |
-| `assets/partners/` | 에듀클라우드 파트너스 로고 50개 |
+| `assets/photos/` | 기존 사이트 행사 사진 31장. 12/16 사진첩 탭을 빼서 지금은 화면에 쓰지 않음 |
+| `assets/partners/` | 에듀클라우드 파트너스 로고 50개. 12/16 파트너스 탭을 빼서 지금은 화면에 쓰지 않음 |
 | `assets/fonts/` | 프리텐다드(본문), 갈무리11(한글 제목·탭·버튼), Press Start 2P(영문 라벨), 개구(손글씨 한 줄) — 모두 SIL OFL, 직접 호스팅 |
 
 ## 로컬에서 보기
