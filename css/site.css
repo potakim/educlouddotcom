@@ -215,7 +215,6 @@ p { margin: 0; }
   background-color: #fffdf4; background-image: repeating-linear-gradient(transparent 0 31px, #f1e6c8 31px 32px); }
 .letter-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .letter .to { font-family: var(--pixel); font-size: 13px; color: var(--ink); padding-top: 6px; }
-.stamp { width: 56px; height: 64px; transform: rotate(6deg); filter: drop-shadow(2px 2px 0 rgba(45, 27, 94, .35)); }
 .letter fieldset { border: 0; margin: 0; padding: 0; }
 .letter legend { font-family: var(--dot); font-size: 14px; margin-bottom: 8px; padding: 0; }
 .req { color: var(--pink); font-weight: 700; }
