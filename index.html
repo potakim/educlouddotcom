@@ -204,12 +204,12 @@
         <p class="lead">AI 음악 제작, 클라우드 컨설팅, 제휴 문의 모두 좋아요. 남겨 주신 글은 공개되지 않고 담당자 메일함으로 바로 전달돼요.</p>
 
         <!--
-          문의 전송 설정
-          - data-endpoint 가 비어 있으면: 방문자의 메일 프로그램이 열리고 data-mailto 주소로 내용이 채워집니다.
-          - 폼 서비스(예: Formspree)나 네이버클라우드 Cloud Functions 주소를 data-endpoint 에 넣으면
-            그 주소로 JSON을 보내고, 화면에서 바로 "전송 완료"를 보여 줍니다. (docs/contact-form.md 참고)
+          문의 전송 설정 (Web3Forms)
+          - 보내기를 누르면 Web3Forms(api.web3forms.com)로 내용을 보내고, Web3Forms가 world@educloud.com 으로 메일을 전달합니다.
+          - data-key 는 Web3Forms Access Key 입니다. 공개용 키라 페이지에 있어도 됩니다. 받는 주소는 Web3Forms 계정에서 정합니다.
+          - 전송이 실패하면 메일 앱으로 보내는 링크를 안내합니다. data-endpoint 를 비우면 예전처럼 메일 앱 방식으로 돌아갑니다. (docs/contact-form.md)
         -->
-        <form class="letter" data-contact data-endpoint="" data-mailto="world@educloud.com" novalidate>
+        <form class="letter" data-contact data-endpoint="https://api.web3forms.com/submit" data-key="284cd12a-1215-4b2b-90d0-0e585fb6269f" data-mailto="world@educloud.com" novalidate>
           <div class="letter-head">
             <span class="to">TO. EDUCLOUD</span>
           </div>
@@ -226,7 +226,7 @@
           </div>
 
           <!-- 스팸 방지용 칸: 사람에게는 보이지 않습니다 -->
-          <label class="hp" aria-hidden="true">비워 두세요 <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          <label class="hp" aria-hidden="true">비워 두세요 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
 
           <div class="consent">
             <label><input type="checkbox" name="agree" required> <span>개인정보 수집·이용에 동의합니다 <b class="req" aria-hidden="true">*</b></span></label>
@@ -235,6 +235,7 @@
               <p>수집 항목: 이름, 이메일(필수), 회사·소속(선택)<br>
               이용 목적: 문의 확인과 답변<br>
               보유 기간: 문의 처리 완료 후 1년간 보관하고 지체 없이 파기<br>
+              전송: 메일 전송 서비스 Web3Forms(미국 서버)를 거쳐 회사 메일로 전달<br>
               동의하지 않으셔도 되지만, 그 경우 문의를 접수할 수 없어요. <a href="privacy.html">개인정보처리방침</a></p>
             </details>
           </div>

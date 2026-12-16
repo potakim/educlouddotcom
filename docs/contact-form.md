@@ -1,6 +1,22 @@
-# 방명록(문의 폼) 메일 연결
+# Contact(문의 폼) 메일 연결
 
-미니홈 `방명록·문의` 탭의 편지 폼은 공개 게시판이 아니라 **비공개 문의 폼**입니다. 남긴 내용은 담당자 메일(기본 `world@educloud.com`)로 갑니다.
+## 지금 설정: Web3Forms (12/16)
+
+`index.html` Contact 탭의 편지 폼은 **비공개 문의 폼**입니다. 보내기를 누르면 Web3Forms(`https://api.web3forms.com/submit`)로 JSON을 보내고, Web3Forms가 `world@educloud.com`으로 메일을 전달합니다. 방문자 쪽 메일 앱은 필요 없습니다.
+
+```html
+<form class="letter" data-contact data-endpoint="https://api.web3forms.com/submit" data-key="(Access Key)" data-mailto="world@educloud.com">
+```
+
+- `data-key`: Web3Forms Access Key. 공개용 키라 페이지에 넣어도 됩니다. 받는 메일 주소는 Web3Forms 대시보드에서 정합니다.
+- 보내는 필드: `access_key`, `subject`("[홈페이지 문의] 이름"), `from_name`, `이름`, `회사·소속`, `email`(답장 주소로 쓰임), `내용`, `보낸 페이지`, `botcheck`(스팸 방지 숨은 칸).
+- 실패하면 화면에 "메일 앱으로 보내기" 링크가 나옵니다.
+- Web3Forms는 문의 내용을 저장하지 않고 전달만 합니다(서버: 미국). 개인정보처리방침 5번에 위탁·국외 전송으로 적어 두었습니다.
+- 다른 방식으로 바꾸려면 아래 이전 안내를 참고하세요. `data-endpoint`를 비우면 메일 앱 방식으로 돌아갑니다.
+
+---
+
+## (이전 안내) 다른 전송 방식
 
 전송 방식은 `home.html`의 폼 속성 두 개로 정합니다.
 
